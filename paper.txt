@@ -1,0 +1,3494 @@
+
+--- PAGE 1 ---
+Expected Returns with Cash Flow Trends and Cycles*
+Sebastian Hillenbrand†1 and Odhrain McCarthy‡2
+1Harvard Business School
+2NYU Stern School of Business at NYU Abu Dhabi
+March 16, 2026
+Abstract
+We argue that cash flow growth contains a permanent trend component, rendering the price-dividend
+ratio a noisy proxy for expected returns. Jointly filtering trend growth, cash flow cycles, and expected
+returns via an Extended Kalman Filter, we show this cash flow noise generates severe attenuation bias
+in standard predictive regressions. Purging cash flow trends and cycles restores return predictability,
+delivering out-of-sample R2 of 9% at one-year and 22% at five-year horizons, where traditional valu-
+ation ratios uniformly fall short. While discount rate variation dominates price-dividend movements
+at short and medium horizons, trend growth dominates at longer horizons.
+JEL Classification: G4, G11, G12
+Keywords: Return predictability, Trend-Cycles, Excess Volatility Puzzle, Variance Decompositions
+*This paper supersedes an earlier working paper called “The Optimal Stock Market Valuation Ratio”. We are particularly
+grateful to Sam Hanson and John Campbell for their feedback. We also thank Ben Knox, Andrea Tamoni, Riccardo Sabbatucci,
+Alexi Savov, Adi Sunderam, Erik Stafford, and Luis Viceira as well as seminar and conference participants at the Annual
+Valuation Workshop, the EFA, the Macro-Finance Junior Conference, and Harvard Business School for helpful comments.
+†shillenbrand@hbs.edu
+‡otm210@nyu.edu
+--- PAGE 2 ---
+1 Introduction
+Conventional wisdom in asset pricing holds that cash flow variation does not explain much of stock
+price movements (Shiller, 1981). Movements in valuation ratios are then largely attributable to time-
+varying discount rates (e.g., Cochrane, 2011). Several empirical findings, however, remain difficult to
+reconcile with this view.
+A large literature documents that the predictive power of valuation ratios for stock-market returns
+is surprisingly low, both in-sample (e.g., Stambaugh, 1999; Ang and Bekaert, 2007) and out-of-sample
+(e.g., Goyal and Welch, 2008). 1 Corroborating this literature, we examine a ∼150-year sample (1871–
+2022) and find that standard valuation ratios offer little in-sample predictive power for stock returns
+and uniformly deliver negative out-of-sample R2.
+A related puzzle concerns the dynamics of valuation ratios themselves. Canonical asset pricing
+models (e.g., Campbell and Cochrane, 1999; Barro, 2006; Gabaix, 2012) generate discount rate variation
+at business-cycle frequencies, yet valuation ratios are far more persistent than these models predict,
+often struggling to pass standard unit-root tests (Campbell and Shiller, 1987). Moreover, over recent
+decades, valuation ratios have not merely been persistent—they have trended steadily higher. Lettau
+and Van Nieuwerburgh (2008) provide evidence that the price-dividend ratio has shifted multiple times
+to structurally higher levels, consistent with a unit-root component.
+We propose a unified explanation for these findings. Cash flows, we argue, contain not only a sta-
+tionary cycle component — consistent with short-run cash flow predictability (e.g., Koijen and Van Nieuwer-
+burgh, 2011) — but also a permanent trend growth component. Since the price-dividend ratio reflects the
+present value of future expected returns and cash flow growth (Campbell and Shiller, 1988), it inherits
+both components. The trend makes valuation ratios persistent; the cycle adds further noise. Together,
+they contaminate the signal that valuation ratios carry about expected returns, explaining why these
+ratios are such weak return predictors.
+To evaluate our hypothesis, we build a joint model of dividends, expected returns, and the price-
+dividend ( pd) ratio. Building on prior state-space approaches (Pástor and Stambaugh, 2009; Koijen
+and Van Nieuwerburgh, 2011), we model expected returns as a stationary process. Unlike these stud-
+ies, however, we also allow dividends to contain a permanent trend growth component alongside the
+1See also, amongst others, Nelson and Kim (1993); Goetzmann and Jorion (1993); Amihud and Hurvich (2004); Boudoukh,
+Richardson, and Whitelaw (2008); Boudoukh, Israel, and Richardson (2022); Goyal, Welch, and Zafirov (2024). A number of
+studies show that modified predictors or alternative methodological choices can restore some evidence of predictability (see
+for example, Lettau and Ludvigson, 2001; Lewellen, 2004; Boudoukh, Michaely, Richardson, and Roberts, 2007; Campbell and
+Thompson, 2008; Lettau and Van Nieuwerburgh, 2008; Rapach, Strauss, and Zhou, 2010).
+1
+--- PAGE 3 ---
+stationary cycle. 2 A unit-root growth component means the standard Campbell and Shiller (1988)
+log-linearization around a fixed mean is no longer adequate. Following Lettau and Van Nieuwer-
+burgh (2008), we instead log-linearize around a time-varying steady-state price-dividend ratio that re-
+flects movements in trend growth. We estimate the model via maximum likelihood using an Extended
+Kalman Filter,3 yielding filtered estimates of expected returns, the cash-flow cycle, and trend growth.
+Our model yields sharp testable predictions, which the data validate. The literature has worried that
+persistent valuation ratios can generate spurious evidence of predictability (Stambaugh, 1999). We argue
+the more fundamental problem runs in the opposite direction: because pdt embeds cash-flow trend and
+cycle components, it is a noisy proxy for expected returns, attenuating predictive coefficients toward
+zero. Controlling for cash flow components should restore them. Specifically, at the one-year horizon,
+the model predicts an attenuated univariate slope of just −0.04; in the data, we find exactly −0.04 (t =
+−1.33). Controlling for the filtered cash-flow cycle and trend growth should remove the attenuation,
+raising the slope to −0.20; in the data, it rises to −0.24 (t = −2.00). Using the estimated expected-return
+component of pd directly—by construction purged of cash-flow noise—-as the sole predictor should
+yield this same unattenuated coefficient; we find −0.22 (t = −2.20). The unattenuated slopes are below
+one in magnitude because the pd ratio includes the full term structure of expected returns, of which one-
+year returns capture only a fraction. At the ten-year horizon, where a larger share of the term structure
+is captured, the unattenuated slope rises in magnitude accordingly—but the attenuation bias remains.
+The model predicts an attenuated slope of −0.18; in the data, we find −0.23 (t = −1.35). Controlling
+for cash-flow components, the slope should rise to −0.89; in the data, it rises to −1.17 (t = −3.16), and
+we cannot reject equality with the model prediction ( p = 0.45). Where conventional regressions find
+no significant predictability over the ∼150 year sample, our approach—by purging cash flow noise—
+reveals a strongly significant expected-return signal at both short- and long-horizons.
+We evaluate our model out of sample following the framework laid out by Goyal and Welch (2008).
+We estimate the state-space model in real time using an expanding window and use the model’s expected-
+return estimate as the out-of-sample forecast. Our trend-cycle model persistently beats the historical
+mean benchmark, generating R2
+OOS of roughly 9% for one-year and 22% for five-year raw returns, both
+significant at the 5% level; excess return results are comparable at 9% and 17%. Traditional valuation
+ratios, by contrast, uniformly fail to beat the historical mean, producing negative R2
+OOS. Our model ex-
+2A unit-root component in trend growth raises the familiar concern that valuations could become unbounded. We discuss this
+condition formally in Section 3 and show that it is comfortably satisfied in our data. Section 6 further relaxes the stationary
+discount rate assumption.
+3Because the steady-state price-dividend ratio is a nonlinear function of trend growth gt, the standard linear Kalman filter is
+inapplicable. We therefore employ an Extended Kalman Filter (EKF), which re-linearizes the measurement equation at each
+time step around the current estimate of the state.
+2
+--- PAGE 4 ---
+plains why. As trend growth drifted permanently higher, valuation ratios rose in tandem, yet univariate
+predictive regressions—unable to distinguish higher growth from lower discount rates—systematically
+underpredicted returns. The trend-cycle model, by explicitly accounting for time variation in g, isolates
+a stationary expected-return signal that remains informative in real time, even as valuation ratios drift
+far from historical norms.
+The fact that purging cash flow noise restores return predictability suggests that permanent trend
+growth is an important driver of valuation ratios. We are not the first to recognize this possibility.
+Kleidon (1986) and Marsh and Merton (1986) showed that Shiller’s (1981) excess volatility analysis ar-
+tificially suppressed low-frequency movements in cash flow growth by de-trending dividends ex-post
+with a “perfect-foresight” trend. Barsky and De Long (1993) argued that dividend growth may contain
+a small unit-root component that accounts for the bulk of long-run valuation ratio movements.
+However, subsequent work has largely ignored the idea of permanent shifts in cash flow growth,
+likely due to a severe identification challenge. The cyclical component of cash flow growth is far more
+volatile than the trend over short-horizons, making it difficult to identify small but cumulating trend
+shocks in finite samples with cash flow data alone. 4 We make progress on this challenge by jointly
+modeling dividends and the price-dividend ratio, exploiting two asymmetries inherent in the state-
+space system. First, a shift in trend growth must simultaneously raise observed dividend growth and
+the pd ratio—while a shift in discount rates affects only the valuation ratio. Second, through present-
+value logic, small shifts in trend growth yield large movements in the price-dividend ratio, helping pin
+down trend growth.
+The estimates from our state-space system suggest that trend growth drifted markedly, from roughly
+2% per annum before 1900 to roughly 6% after 2000, consistent with the pronounced rise in valuation
+ratios. This secular increase reflects the cumulative effect of individually small shocks: estimated trend
+growth volatility is just 18bps per annum, but because trend growth follows a random walk, these small
+shocks accumulate over time. 5 The cyclical component of dividend growth, by contrast, is far more
+volatile (7.5% per annum) but largely transitory (AR(1) of −0.11). On the discount-rate side, expected
+returns exhibit pronounced annual volatility (6.1% per annum) butcrucially with more moderate persis-
+tence (AR(1) of 0.83).
+4The core problem is that cash flow data alone struggle to distinguish between a constant-growth process with i.i.d. shocks
+and one with a small but permanent component—with plausible parameters, standard time-series methods fail to reject
+constant trend growth in over a third of simulations (Barsky and De Long, 1993). Formally, building on Shephard and
+Harvey (1990), Barsky and De Long (1993) show that if dividend growth follows an IMA(1,1) process, ∆dt = gt−1 + ϵt where
+gt = gt−1 + (1 − θ)ϵt, then with a sample size of 120 and true θ = 0.97, the likelihood function maximizes at the boundary
+(θ = 1) in 36% of simulations—that is, standard methods fail to detect the permanent component over a third of the time.
+5Over 150 years the standard deviation of cumulative trend growth is 0.18% ·
+√
+150 ≈ 2.2%.
+3
+--- PAGE 5 ---
+Our model implies that the permanent trend component in cash flows has important asset pricing
+implications. A key insight is that the decomposition of pd variation is horizon dependent. Over short
+and medium horizons, shifts in expected returns account for 72% of the variation in pd, while shifts in
+the trend-growth component contribute 16% and the stationary cash flow cycle contributes 12%. Over a
+150-year horizon, however, the decomposition reverses—trend growth accounts for 74% of pd variation,
+expected returns for 22%, and the cash flow cycle just 4%. This reframes the Shiller (1981) excess volatil-
+ity puzzle: discount rate variation is the dominant force at short and medium horizons, but at long-run
+horizons cash flows dominate.
+This horizon dependence also helps reconcile the findings of Cochrane (2011), who concludes that
+returns account for nearly all pd variation using 15-year realized returns over 1947–2009. With an ef-
+fective sample window of roughly 50 years, our model implies that discount rates account for roughly
+half of pd variation at this horizon—a substantial share, but not all. Moreover, as Boudoukh, Israel, and
+Richardson (2022) highlight, the exercise rests on only three to four independent observations, a setting
+in which overlapping-regression biases can inflate the return coefficient. As the sample lengthens, our
+model indicates the return share declines and the cash flow share rises. Extending the analysis to our
+full 150-year sample, 10-year returns and cash flow growth explain just 23% and 26% of pd variation,
+respectively (model-implied: 18% and 28%), with the remaining variation absorbed by pd–which the
+model attributes largely to the trend growth component. Consistent with this, 20-year cash flow growth
+explains 47% of pd variation (model-implied: 46%) as trend growth increasingly dominates.
+Relatedly, Cochrane (2008) contends that the absence of cash flow predictability—the “dog that did
+not bark”—indirectly provides a more powerful case for return predictability. His argument relies on the
+present-value identity: if dividend growth is unforecastable, variation in the price-dividend ratio must
+reflect changing expected returns. However, as Cochrane (2008) himself acknowledges, this reasoning
+loses its force if the pd ratio contains a unit root, since a permanent component in expected cash flow
+growth can drive low-frequency variation in the pd ratio without generating detectable short-horizon
+predictability—precisely the conditions of our model.
+Our analysis finds that the secular increase in valuation ratios observed over the past decades re-
+flects a rise in trend growth. We confirm this with the following exercises. First, we re-estimate the model
+using an alternative cash flow measure—earnings—yielding nearly identical filtered trend growth and
+expected return paths. Second, instead of fixing steady-state expected returns, we re-estimate the model
+allowing for a random walk component in expected returns. We find that trend growth is largely un-
+changed; if anything, steady-state expected returns have increased from roughly 7% per annum in the
+pre-1900s to 8%-8.5% by the 1980s—the opposite of what one would expect from rising valuation ra-
+4
+--- PAGE 6 ---
+tios. Importantly, our modeling approach is remarkably robust: both models deliver out-of-sample R2
+comparable to the baseline model.
+Overall, our results offer a refinement of the Shiller (1981) excess volatility puzzle: stock prices are
+excessively volatile relative to fundamentals at business-cycle horizons, but over the last ∼150 years,
+trend growth can account for the bulk of pd movements. By jointly filtering cash flows and prices, we
+show that the apparent weakness of return predictability is an artifact of measurement error: once cash
+flow trends and cycles are purged, the stock market is, in fact, highly predictable.
+The rest of the paper proceeds as follows. Section 2 documents the return predictability evidence,
+and presents motivating evidence on cash flow trends and cycles. Section 3 develops the state-space
+system and derives testable predictions. Section 4 tests the model predictions. Section 5 explores asset
+pricing implications, and Section 6 examines robustness. Section 7 concludes.
+2 Motivating Evidence
+We begin by documenting two central puzzles in empirical asset pricing. First, despite the theoretical
+consensus that discount rate movements largely drive asset price fluctuations (Campbell and Shiller,
+1988; Cochrane, 2011), valuation ratios exhibit surprisingly low predictive power for stock-market re-
+turns, both in-sample (e.g., Stambaugh, 1999; Ang and Bekaert, 2007) and out-of-sample (e.g., Goyal
+and Welch, 2008; Goyal, Welch, and Zafirov, 2024). Second, valuation ratios have shifted to structurally
+higher levels over the past several decades (Lettau and Van Nieuwerburgh, 2008), a pattern difficult to
+reconcile with stationary models of discount rate variation.
+We then present motivating evidence for our proposed explanation: that two distinct properties
+of cash flows—a permanent trend growth component and a stationary cycle—contaminate valuation
+ratios, simultaneously rendering them noisy predictors of returns and driving their secular rise.
+2.1 Weak Return Predictability
+Table 1 illustrates the weak return predictability tension. We conduct standard predictive regressions of
+one-year-ahead log raw and excess returns on three canonical valuation ratios: the log price-dividend
+ratio ( pd), the log price-earnings ratio ( pe), and the log cyclically adjusted price-earnings ratio ( cape ).
+Panel A reports in-sample estimates for the full history (1871–2022). To address the small-sample bias
+documented by Stambaugh (1999), we apply the bias-correction method of Amihud and Hurvich (2004).
+The predictive power of these valuation ratios is limited. The coefficients for the pd and pe ratios are
+statistically indistinguishable from zero. Only the cape ratio significantly predicts raw returns but fails
+to reliably predict excess returns.
+5
+--- PAGE 7 ---
+Table 1: The Predictive Power of Valuation Ratios for Returns
+Raw returns Excess returns
+Log(PD) Log(PE) Log(CAPE) Log(PD) Log(PE) Log(CAPE)
+(1) (2) (3) (4) (5) (6)
+Panel A: In-sample
+badj
+1 −0.019 −0.052 −0.072** −0.012 −0.032 −0.058
+( 0.032) ( 0.037) ( 0.036) ( 0.032) ( 0.038) ( 0.037)
+[ 0.545] [ 0.164] [ 0.046] [ 0.700] [ 0.398] [ 0.116]
+Sample 1871–2022 1871–2022 1881–2022 1871–2022 1871–2022 1881–2022
+Panel B: Out-of-sample
+R2
+oos −1.82% −0.57% −2.50% −2.76% −2.99% −7.11%
+CW p-val [ 0.377] [ 0.238] [ 0.114] [ 0.392] [ 0.444] [ 0.259]
+Sample 1965–2022 1965–2022 1965–2022 1965–2022 1965–2022 1965–2022
+Note: This table reports predictive regressions of log one-year-ahead raw returns and log one-year-ahead excess returns on
+three valuation ratios: log price–dividend (PD), log price–earnings (PE), and log cyclically adjusted price–earnings (CAPE).
+Data are annual. Panel A presents in-sample estimates, where the slope coefficient b1 and its standard error are adjusted for
+the small-sample bias of Stambaugh (1999) following the correction in Amihud and Hurvich (2004). Standard errors and p-
+values are shown in round and square brackets, respectively. Panel B reports out-of-sample performance over the 1965–2022
+period, based on recursive estimates of the predictive model rt+1 = αt + βtxt + ut+1. The out-of-sample ( R2oos) is defined in
+Equation (1). The row labeled “CW p-val” reports p-values for the one-sided Clark and West (2007) test of the null hypothesis
+that predictive model ( β1 ̸= 0) delivers a lower mean-squared forecast error than the historical-mean benchmark ( β1 = 0).
+Significance levels: * p < 0.10, ** p < 0.05, *** p < 0.01.
+Panel B reports results for an even stricter test: out-of-sample forecasting. As emphasized by Goyal
+and Welch (2008) and Goyal, Welch, and Zafirov (2024), even when a financial predictor forecasts returns
+in-sample, it often fails to translate into real-time forecasting power. To test this, we follow their method-
+ology and estimate linear regressions recursively to predict one-year-ahead returns, ˆrOOS
+t+1 = ˆαt + ˆβtxt,
+using only prior data. We evaluate performance using the out-of-sample R2:
+R2
+OOS = 1 − ∑T
+t=1(rt+1 − ˆrOOS
+t+1 )2
+∑T
+t=1(rt+1 − ¯rt)2 (1)
+where ¯rt is the historical mean return up to time t. A negative R2
+OOS implies that the predictive model
+performs worse than the historical average benchmark. The predictive models fail to outperform the
+historical mean benchmark. Across every specification, the R2
+oos is negative, ranging from −0.57% to
+−7.11%. Furthermore, p-values from the one-sided Clark and West (2007) test (ranging from 0.114 to
+0.444) indicate that we cannot reject the null hypothesis the historical mean is at least as good a predictor
+as the valuation model.
+This establishes the paradox: while the consensus is that valuation ratios must reflect future dis-
+6
+--- PAGE 8 ---
+count rates (Cochrane, 2011), in practice they are weak predictors of returns.
+2.2 Trends in Valuation Ratios and Cash Flows
+Why do valuation ratios fail to predict returns despite theoretically embedding discount rates? Our
+hypothesis is that cash flows contain both a permanent trend growth component and a stationary cycle,
+and that these two components contaminate valuation ratios, obscuring the true expected return signal.
+We now present motivating evidence for each in turn.
+We begin with the low-frequency component. Panel A of Figure 1 plots the time series of the three
+valuation ratios. The visual evidence is difficult to reconcile with the traditional assumption of station-
+arity. While the ratios appear to fluctuate around a stable mean in the pre-war period, they exhibit a
+distinct upward trend in the post-war era.
+To confirm this instability formally, we turn to the work of Lettau and Van Nieuwerburgh (2008). We
+replicate their analysis using the full 1871–2022 sample. Appendix Table A.1 reports tests for structural
+breaks using the Bai and Perron (1998) methodology across all three valuation ratios. The results confirm
+that the non-stationarity documented by Lettau and Van Nieuwerburgh (2008) persists through the full-
+sample. We detect statistically significant structural breaks for all measures. Consistent with Lettau and
+Van Nieuwerburgh (2008), we find thatpd exhibits multiple structural breaks over the full sample—each
+shifting the ratio to a higher level: one break in 1954 and a second in 1992. This pattern of repeated
+upward shifts is consistent with a unit-root component in the pd ratio, but leaves open the economic
+source: do these shifts reflect a secular decline in expected returns, or a secular rise in trend growth?
+Panel B provides direct evidence pointing toward the latter. Fifty-year rolling averages of one-year
+log growth in dividends and earnings have trended upward over the sample. This co-movement be-
+tween long-run cash flow growth and valuation levels is consistent with our hypothesis that permanent
+shifts in trend growth are the primary driver of the secular rise in valuation ratios.
+2.3 Cycles in Cash Flows
+Trend growth is not the only source of cash flow contamination in valuation ratios. Cash flows also con-
+tain a stationary cycle component—consistent with the short-run cash flow predictability documented
+by Koijen and Van Nieuwerburgh (2011)—that introduces additional noise. To test for the presence of
+these cycles, we estimate a sequence of predictive regressions for horizons h = 1, . . . , 7 years:
+∆xt,t+h = αh + βh∆xt + νt,t+h (2)
+7
+--- PAGE 9 ---
+Figure 1: Trends in Valuation Ratios and Cash Flows
+(A) Valuation Ratios
+1234518801900192019401960198020002020Log(PD)Log(PE)Log(CAPE)
+(B) Long-run Growth in Cash Flows
+-.050.05.1Log growth1880190019201940196019802000202050yr mean of annual dividend growth50yr mean of annual earnings growth
+Note: Panel A plots the time series of the log price-dividend ratio, the log price-earnings ratio, and the log cyclically adjusted
+price-earnings ratio. Panel B plots 50-year rolling window averages of annual log growth in dividends and earnings. The
+sample is from 1871–2022.
+8
+--- PAGE 10 ---
+where ∆xt,t+h is cumulative cash flow growth over the next h years and ∆xt is the past one-year growth
+rate. Under i.i.d. growth, βh = 0. A negative coefficient signals mean-reverting growth: if cash flows
+contain a transitory cyclical component, a burst of negative growth today will be followed by above-
+average growth as the variable reverts to trend. Assuming changes in the trend component are negligible
+at short horizons, these regressions primarily capture the dynamics of the cyclical component.
+Figure 2: Cyclicality in Cash Flows
+(A) Forecasting coefficients: Dividends
+-.8-.6-.4-.20.2.4Slope01234567Horizon h (years) (B) Forecasting coefficients: Earnings
+-.8-.6-.4-.20.2.4Slope01234567Horizon h (years)
+Note: This figure analyzes the cyclicality of annual log dividend and earnings growth, respectively. The figures display slope
+coefficients βh from regressions of cumulative h-year growth on current 1-year growth (∆xt,t+h = αh + βh∆xt + νt,t+h) for log
+dividends (Panel A) and log earnings (Panel B) following eq. (2). Data are annual. The vertical bars represent 90% confidence
+intervals computed using Newey-West HAC standard errors.
+Figure 2 plots the estimated slope coefficients. The results provide evidence of mean reversion in
+both dividends and earnings, with the pattern somewhat stronger for earnings—consistent with divi-
+dend smoothing by corporations (Lintner, 1956; Brav, Graham, Harvey, and Michaely, 2005). This cycli-
+cality undermines the predictive power of the valuation ratio. As Van Binsbergen and Koijen (2010)
+demonstrate, when there is predictable variation in cash flows, standard predictive regressions cannot
+disentangle whether a movement in the valuation ratio is driven by discount rates or growth expecta-
+tions. If the cash flow cycle is ignored, it obscures the return signal.
+3 A Present-Value Model with Trends and Cycles
+Motivated by these stylized facts, we develop a present-value model of expected returns and cash flows.
+To incorporate the stylized facts documented above, the model incorporates a non-stationary cash flow
+trend and a stationary cycle component.
+Our model therefore integrates present-value models, common in finance (e.g., Van Binsbergen and
+9
+--- PAGE 11 ---
+Koijen, 2010), with a trend-cycle model, widely used in macroeconomic applications (e.g., Beveridge
+and Nelson, 1981; Nelson and Plosser, 1982; Harvey, 1985). 6 Trend–cycle decompositions have long
+been standard in macroeconomics, providing a powerful way to separate persistent trends from transi-
+tory fluctuations in aggregate macroeconomic variables. Corporate finance has more recently adopted a
+similar perspective, highlighting the distinction between permanent and temporary cash-flow shocks in
+both theoretical (e.g., Gorbenko and Strebulaev, 2010) and empirical (e.g., Gryglewicz, Mancini, Morel-
+lec, Schroth, and Valta, 2022) work. Yet, asset pricing has made surprisingly little use of this idea.
+3.1 Model Setup
+We formulate a multivariate unobserved components (UC) model of expected returns and cash flows,
+which jointly imply a process for the price-dividend ratio through a present-value identity.
+Cash Flows We decompose log dividends,dt, into a non-stationary trend, τt, and a stationary cycle, ct:
+dt = τt + ct,
+τt = τt−1 + gt−1,
+gt = gt−1 + εg,t, εg,t ∼ N (0, σ2
+g )
+ct = ρc ct−1 + θc εc,t−1 + εc,t, εc,t ∼ N (0, σ2
+c )
+(3)
+This specification constitutes a “local linear” trend model since the trend τt is locally (from t − 1 to t)
+linear in the growth rate gt. The “slope” or growth rate gt is itself a random walk, so the trend can
+permanently accelerate or decelerate over time; setting σ2
+g = 0 recovers constant trend growth, as em-
+bedded in classical present-value models (Shiller, 1981). Since the trend level evolves deterministically
+given the growth rate— τt = τt−1 + gt−1 with no idiosyncratic shock— gt is the sole source of trend non-
+stationarity, yielding a smooth (integrated random walk) trend. The cyclect follows a parsimonious and
+stationary ARMA(1,1) process (|ρc| < 1), capturing the mean-reverting cash flow dynamics documented
+in Figure 2. Relative to Van Binsbergen and Koijen (2010), who model expected dividend growth as a
+single stationary AR(1), our decomposition separates permanent shifts in trend growth from a transitory
+cash-flow cycle.
+Expected Returns We model expected returns, Et[rt,t+1] ≡ µ t, as an AR(1) process around a constant
+steady-state level ¯µ :
+µ t = ¯µ + ρµ (µ t−1 − ¯µ ) + ϵµ ,t, εµ ,t ∼ N (0, σ2
+µ ) (4)
+6See also, among others, Clark (1987); Watson (1986); King, Plosser, Stock, and Watson (1991); Harvey (1989); Durbin and
+Koopman (2001).
+10
+--- PAGE 12 ---
+This is a frequent specification for expected returns (e.g., Pástor and Stambaugh, 2009; Koijen and
+Van Nieuwerburgh, 2011; Campbell, 2017). We assume that all shocks are mutually uncorrelated, an
+identification assumption which is both standard and convenient in UC models.
+Present-Value Identity Present-value identities specify stock prices as a function of future cash flows
+and returns. They typically start with the definition of log returns
+rt,t+1 = ∆dt+1 + log(1 + exp(pdt+1)) − pdt (5)
+and then replace the nonlinear term log(1 + exp(pdt+1)) with a first-order linear Taylor approximation.
+Famously, Campbell and Shiller (1988) suggest linearizing around log (1 + exp(pd)) where pd is the
+mean pd ratio. However, non-stationarity in cash flows and valuation ratios renders log-linearization
+around a fixed mean inappropriate in our setting.
+We therefore follow Lettau and Van Nieuwerburgh (2008) and linearize around a time-varying
+steady-state ratio pdt, defined as the price-dividend ratio that would prevail if expected returns and
+cash flow growth remained permanently at their current steady-state levels. Forgt < ¯µ ,7 it is defined by
+pdt ≡ pd(gt) = gt − log(exp( ¯µ ) − exp(gt)). (6)
+Intuitively, higher trend growthgt increases the trend pd ratiopdt, while higher average returns decrease
+it.
+Performing a first-order Taylor approximation and iterating forward on the deviation of pdt from
+its trend counterpart pdt, the log-linearized present-value identity becomes:
+pdt − pdt = δ +
+∞
+∑
+j=1
+ρj−1Et
+
+∆dt+j − gt
+
+−
+∞
+∑
+j=1
+ρj−1Et
+
+rt+j−1,t+j − ¯µ
+
+(7)
+where δ is a Jensen’s-inequality constant close to zero andρ ≈ 0.96 (see the appendix for the full deriva-
+tion). This looks similar to the familiar equation in Campbell and Shiller (1988) which specifies the price-
+dividend ratio is a function of future expected cash flow growth and future returns. By contrast, equa-
+tion 7 states that deviations of price-dividend ratio from its time-varying steady-state value, pdt − pdt,
+are related to deviations in cash flows and returns from their steady-state value.
+Substituting the cashflow and expected return dynamics into (7) allows us to express the valuation
+7This condition ensures that the price-dividend ratio is finite. It is always satisfied by our empirical estimates, since the
+estimated drift in gt remains well below ¯µ . In Section 6 we relax the stationary expected return assumption and allow a
+permanent component in expected returns, which provides additional flexibility. One could also impose this restriction
+directly on the cash-flow process (e.g., Barsky and De Long, 1993); we choose not to do so to keep the model parsimonious.
+11
+--- PAGE 13 ---
+ratio purely in terms of the state variables:
+pdt = δ + pdt − 1
+1 − ρρµ
+(µ t − ¯µ ) − 1 − ρc
+1 − ρρc
+ct + 1 − ρ
+1 − ρρc
+θc εc,t. (8)
+or more compactly:
+pdt = δ + pdt + Mt + Ct (9)
+The three components have distinct roles. The non-stationary component, pdt, captures permanent
+cash flow movements driven by shifts in trend-growth. The term Mt = − 1
+1−ρρµ
+(µ t − ¯µ ) captures the
+expected-return cycle and Ct = − 1−ρc
+1−ρρc
+ct + 1−ρ
+1−ρρc
+θc εc,t captures the cash-flow cycle. Thus, when the ex-
+pected returns are high relative to their steady-state values, the price-dividend ratio is low. Conversely,
+when trend growth is high, the price-dividend ratio is high. The cash-flow cycle has an ambiguous
+effect: a high dividend level relative to trend depresses the price-dividend ratio—as mean reversion
+implies lower future growth—while a positive dividend shock raises it.
+3.2 Model Predictions
+Our model makes direct predictions regarding why predictive regressions with valuation ratios have
+limited forecasting ability for returns: cash flow trends and cycles introduce measurement error into
+valuation ratios.
+To understand this argument, suppose we want to predict the j-period return rt,t+j = ∑
+j
+i=1 ρi−1rt+i.
+The conditional expectation Et[rt,t+j]
+rt,t+j = Et[rt,t+j] + ψt,t+j, Et(ψt,t+j) = 0. (10)
+is the best possible predictor of realized returns given time-t information and when regressing realized
+returns rt,t+j on this predictor we get a slope coefficient of 1. However, this predictor is generally not
+observed in practice. Instead, imagine we observe a noisy proxy
+xt = Et[rt,t+j] + ηt, Et(ηt | Et[rt,t+j]) = 0. (11)
+The predictive slope coefficient becomes
+Cov(rt,t+j, xt)
+Var(xt) = Var(Et[rt,t+j])
+Var(xt) = 1 − Var(ηt)
+Var(xt). (12)
+12
+--- PAGE 14 ---
+Thus, the slope is no longer 1 but is attenuated toward zero by the presence of noise – the classical
+measurement error result.
+The same logic applies in the present-value model. From equation (8), the price-dividend ratio can
+be written as
+pdt = δ + Mt + ηt, (13)
+so that the valuation ratio contains the long-run expected-return signal alongside a cash-flow noise
+component ηt = pd(gt) + Ct. Forecasting rt,t+j with pdt yields
+bj = Cov(rt,t+j, pdt)
+Var(pdt) = −[1 − (ρρµ )j]Var(Mt)
+Var(pdt) = −[1 − (ρρµ )j]
+
+1 − Var(ηt)
+Var(pdt)
+
+. (14)
+The first term, −[1 − (ρρµ )j], reflects the fact that the valuation ratio contains the expected-returns
+signal for the entire term structure of returns. As j → ∞, this term converges to 1. The second term
+captures attenuation from cash-flow noise. If there were no noise in valuation ratios, this term would
+equal 1. In such case, the entire variance of pdt would be driven by Mt. As the variance of the noise
+component ηt increases, the predictive coefficient shrinks toward zero. In other words, the predictor
+suffers from classical measurement error.
+Solving for Var(ηt), we can write
+bj = −[1 − (ρρµ )j]
+"
+1 − Var(pd(gt)) + Var(Ct)
+Var(pdt)
+#
+. (15)
+We provide the analytical formulas for Var (pd(gt)), Var(Ct and Var(pdt) in the appendix. The model
+leads to the following proposition regarding the attenuation bias in predictive regressions.
+Proposition 1. When predicting returns with the pd ratio, variation in the cash flow cycle and trend growth
+attenuate the slope coefficient toward zero.
+This proposition implies that univariate predictive regressions of realized returns on valuation ratios
+may recover little of the underlying expected-return signal whenever valuation ratios are substantially
+driven by cash flow trends and cycles. This offers a potential explanation for why the empirical return
+predictability literature has found mixed evidence. The proposition also delivers precise quantitative
+predictions that we take to the data in the next section.
+Prediction 1. Predicting returns with the pd ratio:
+13
+--- PAGE 15 ---
+• The univariate slope coefficient from regressing j-period realized returns r t,t+j on pd t is given by eq. (15)
+and is attenuated toward zero.
+• A multivariate regression that controls for the cycle components ct and ϵc,t and the trend growth component
+pdt recovers the unattenuated coefficient −[1 − (ρµ ρ)j].
+Both claims follow directly from eq. (8). The model therefore delivers a sharp testable prediction: if cash
+flow trends and cycles attenuate return predictability, a multivariate regression controlling for these
+components should yield a slope coefficient substantially larger in magnitude than its univariate coun-
+terpart.
+If the expected-return component Mt were directly observable, it could serve as a predictor in its
+own right:
+bj = Cov(rt,t+j, Mt)
+Var(Mt) = −[1 − (ρµ ρ)j] (16)
+Prediction 2. Predicting returns with the expected-return signal Mt:
+• Regressing j-period realized returns rt,t+j on the expected-return signal Mt yields the unattenuated coeffi-
+cient −[1 − (ρµ ρ)j].
+• Augmenting this regression with ct, ϵc,t, and pdt leaves the coefficient unchanged.
+This provides a second testable prediction. Because Mt is purged of cash flow dynamics, its predictive
+slope is not attenuated, and augmenting the regression with trend and cycle controls has no effect.
+4 Testing the Model on Return Predictability
+We now estimate the model and evaluate its predictions. As a further validation exercise, we evaluate
+our model out of sample following the framework laid out by Goyal and Welch (2008).
+4.1 Estimation
+4.1.1 State-Space Representation
+We can write our unobserved components as a state-space system with the state vector
+st = ( τt, gt, ct, εc,t, µ t, 1 )⊤ (17)
+14
+--- PAGE 16 ---
+where the transition equation st+1 = A st + C ˜ϵt+1 is such that
+A =
+
+
+1 1 0 0 0 0
+0 1 0 0 0 0
+0 0 ρc θc 0 0
+0 0 0 0 0 0
+0 0 0 0 ρµ (1 − ρµ ) ¯µ
+0 0 0 0 0 1
+
+
+, C =
+
+
+0 0 0
+σg 0 0
+0 σc 0
+0 σc 0
+0 0 σµ
+0 0 0
+
+
+, (18)
+where C is a 6 × 3 “shock-loading” matrix governing how each structural innovation enters and scales
+the state variables, the state innovations ˜ϵ⊤
+t+1 =
+
+˜ϵg,t+1, ˜ϵc,t+1, ˜ϵµ ,t+1
+
+∼ N
+ 
+0, I3
+
+are mutually inde-
+pendent, and A determines the loading on past states.
+The measurement equation stacks log dividends and the log price-dividend ratio:
+xt = (dt, pdt)⊤ (19)
+The standard Kalman filter requires a linear measurement equation, but the valuation-ratio equation
+contains the steady-state log price–dividend ratio, pdt, which is a non-linear function of the trend-
+growth state gt. We therefore employ an Extended Kalman Filter (EKF), which replaces the nonlinear
+measurement function with its first-order Taylor approximation, updated at each time step. Doing so,
+the linearized measurement equation takes the form xt = Gt st, where (see the appendix for a detailed
+derivation):
+Gt =
+
+
+1 0 1 0 0 0
+0 λt − 1 − ρc
+1 − ρρc
+1 − ρ
+1 − ρρc
+θc − 1
+1 − ρµ ρ κt
+
+ , (20)
+with
+λt = 1 +
+exp( ˆgt|t−1)
+exp( ¯µ ) − exp( ˆgt|t−1), (21)
+κt = δ + ¯µ
+1 − ρρµ
++ ˆgt|t−1 − log
+ 
+exp( ¯µ ) − exp( ˆgt|t−1)
+
+− λt ˆgt|t−1. (22)
+The first row of Gt maps dividends to the trend and cycle. The second row encodes the structural
+present-value constraint. At each step of the filter, Gt is re-evaluated at the current prior estimate ˆgt|t−1,
+15
+--- PAGE 17 ---
+so that the linearization tracks the evolving steady-state of the pd ratio.
+4.1.2 Estimation Results
+We estimate the model at quarterly frequency using maximum likelihood. 8 For each candidate param-
+eter vector, the EKF delivers filtered state estimates and an approximate log-likelihood; we select the
+parameters that maximize it. Appendix D.2 provides further details, including our choice of initial
+states. Table 2 reports the parameter estimates and bootstrapped standard errors.
+Table 2: Trend-Cycle Model: Parameter Estimates
+Parameter ρ c θ c σg ( ·100 ) σc ρ µ σµ ¯µ
+Estimate 0.9710 0.4927 0.0226 0.0273 0.9556 0.0048 0.0215
+(0.0080) (0.0823) (0.0166) (0.0044) (0.0357) (0.0031) (0.0030)
+Note: This table reports parameter estimates for the trend-cycle model, estimated using quarterly frequency data on log
+dividends and the log price-dividend ratio. The sample period is 1871–2022. Bootstrapped standard error are shown in
+parentheses.
+Figure 3 plots the filtered states. Panel A reveals the key finding: trend growth drifts from roughly
+2% per annum (0.5% per quarter) before 1900 to approximately 6% per annum (1.5% per quarter) in re-
+cent decades—consistent with the pronounced secular rise in valuation ratios documented in Section 2.
+Innovations to trend growth are, however, individually small with an annualized volatility of roughly
+18bps—but because trend growth follows a random walk, they accumulate over time. 9 The trend-level
+(Panel B) tracks the dividend level closely but is extremely smooth, reflecting the removal of the cyclical
+component. The cycle (Panel C) is more volatile, spiking around major historical episodes but consis-
+tently reverting toward zero. The annualized AR(1) for cyclical dividendlevels is ρ4
+c ≈ 0.89, implying the
+cyclical component of dividend growth has an AR(1) coefficient of approximately −0.11—close to i.i.d.
+but slowly mean-reverting—with an annualized volatility of 7.5%. 10
+To validate out-of-sample stability, we conduct a real-time filtering exercise over the post-war pe-
+riod. Beginning in 1946, we re-estimate all parameters by MLE at each subsequent quarter using only
+data available up to that date, retaining only the terminal filtered state from each vintage. The result-
+ing real-time-filtered states (dashed blue in Figure 3) track the full-sample estimates (solid line) almost
+perfectly, confirming that the filter’s dynamics are robust to recursive re-estimation.
+8We use annual dividends, take logs and subtract log (4) to convert them to a quarterly series. Following Cochrane (2011),
+the Campbell and Shiller (1988) identity requires dividends to be reinvested to the end of the measurement period rather
+than simply summed or reinvested at the risk-free rate; we approximate this by compounding quarterly dividends at a fixed
+annual rate of 8%.
+9Annual trend growth is the sum of four quarterly trend-growth shocks, so its standard deviation is 4σg
+√
+4.
+10Annual cycle growth ct − ct−4 has variance 2[γ(0) − γ(4)], where γ(0) = ( 1 + θ2c + 2ρcθc)σ2c /(1 − ρ2c ), γ(1) = ρc γ(0) + θc σ2c ,
+and γ(h) = ρc γ(h − 1) for h ≥ 2. Substituting our estimates yields an annualized cycle growth volatility of 7.5%.
+16
+--- PAGE 18 ---
+Figure 3: Trend-Cycle Model: Filtered States
+(A) Quarterly Trend growth
+-1012Quarterly Trend growth (%)18801900192019401960198020002020In-SampleReal-Time
+(B) Trend
+-2024Log cash flows18801900192019401960198020002020DividendsTrend (In-Sample)Trend (Real-Time) (C) Cycle
+-1-.50.51Log cash flows18801900192019401960198020002020In-SampleReal-Time
+Note: This figure displays the filtered estimates for trend growth (ˆgt), the trend (ˆτt), and the cycle (ˆct) on a quarterly frequency.
+The solid red line plots the in-sample estimates derived from the full sample (1871–2022), while the dashed blue line plots the
+real-time estimates derived from an expanding training window starting in 1946.
+17
+--- PAGE 19 ---
+Figure 4: Expected and Realized Returns
+(A) 1-year
+-100-50050100Returns (%)18801900192019401960198020002020Expected (In-Sample)Expected (Out-of-Sample)Realized (B) 5-year
+-100-50050100150200Returns (%)18801900192019401960198020002020Expected (In-Sample)Expected (Out-of-Sample)Realized
+(C) 10-year
+-50050100150200Returns (%)18801900192019401960198020002020Expected (In-Sample)Expected (Out-of-Sample)Realized
+Note: This figure plots model-implied expected returns at the 1-year (Panel A), 5-year (Panel B), and 10-year (Panel C) horizons,
+constructed from Equation (23) using filtered states and parameter estimates. The solid red line uses full-sample estimates
+(1871–2022); the dashed blue line uses real-time expanding-window estimates beginning in 1946. Realized returns are shown
+for comparison (dotted black line).
+18
+--- PAGE 20 ---
+Given the parameter estimates and filtered states from the EKF, we use the theoretical identity in
+Equation (4) to obtain model-implied measures of expected returns over the next j years. Substituting
+estimated parameters and filtered states yields
+bEt[rt,t+j] = 1 − ρ j
+1 − ρ
+ˆ¯µ + 1 − (ρ ˆρµ )j
+1 − ρ ˆρµ
+( ˆµ t − ˆ¯µ ) (23)
+The first term is the present value of the long-run mean expected return; the second captures the cyclical
+deviation of expected returns from their long-run mean.
+Figure 4 plots model-implied expected returns at the 1-, 5-, and 10-year horizons alongside realized
+returns. Three features stand out. First, unlike raw valuation ratios, the expected-return series is sta-
+tionary (see Table A.2)—by construction, the nonstationary trend has been purged, leaving a moderately
+persistent (annual AR(1) of ˆρµ ≈ 0.83; half-life of roughly four years) and volatile (annualized volatil-
+ity of 6.1%) discount-rate signal. Second, the series aligns with economic intuition: expected returns are
+countercyclical, spiking during the Great Depression and the stagflation of the 1970s–80s, and compress-
+ing to historical lows during the dot-com bubble. Consistent with this persistence, the fit with realized
+returns improves markedly with the horizon: at one year, expected-return shocks have largely yet to
+materialize in realized returns, whereas by ten years nearly 90% of the expected-return component has
+been captured. Third, over the post-war period, the expanding-window estimates (dashed blue) track
+the full-sample estimates (solid red) very closely, confirming that the expected-return dynamics are ro-
+bust to real-time re-estimation.
+4.2 Testing the Model Predictions
+We now test whether the model’s predictions are borne out in the data. Table 3 reports predictive regres-
+sions of realized returns at the one-year and ten-year horizons. The top panel reports OLS coefficients
+with t-statistics based on both Newey-West (round brackets) and bootstrapped (square brackets) stan-
+dard errors to deal with estimated regressors; inference throughout is based on the latter. The bottom
+panel reports the model-implied (analytical) coefficients and p-values for the null that the empirical and
+analytical coefficients are equal.
+We begin with Prediction 1, which states that cash-flow noise in the pd ratio attenuates the slope
+in univariate predictive regressions. Column (1) shows the univariate regression of one-year returns on
+pdt. The slope is −0.04 (t = −1.09)—statistically insignificant and exactly the value the model predicts.
+If this attenuation reflects cash flow noise, controlling for that noise should restore the slope. Column (2)
+adds the filtered cash flow components— cpdt, ˆct, and ˆεc,t—to the regression. The slope on pdt increases
+19
+--- PAGE 21 ---
+six-fold to −0.24 (t = −2.05), statistically significant and close to the analytical prediction of −0.20. The
+remaining coefficients also align with the model predictions.
+Prediction 2 offers an alternative route to restoring predictability: rather than controlling for cash
+flow noise, one can directly use the filtered expected-return component of pd, cMt—by construction
+purged of cash-flow trends and cycles—as the sole predictor. Column (3) confirms this: cMt predicts
+one-year returns with a slope of −0.22 ( t = −2.19), close to the predicted −0.20, and raises the R2
+from 1% to 6%. Column (4) shows that the slope on cMt is stable when cash flow controls are added,
+and these controls are themselves insignificant—confirming that cMt fully absorbs the expected-return
+signal of pdt.11
+Columns (5)–(8) repeat the analysis for ten-year returns.12 The pattern mirrors the one-year results:
+the univariate slope on pdt is small and insignificant (column 5); controlling for cash-flow noise pro-
+duces a five-fold increase (column 6); cMt alone delivers comparable predictive power (column 7); and
+additional cash-flow controls leave the slope on cMt largely unchanged (column 8). Across both hori-
+zons, the analytical and empirical coefficients are closely aligned, and we cannot reject their equality at
+conventional levels.
+Figure 5: Term Structure of Expected Returns
+(A) Predictor: pdt
+-.4-.3-.2-.10.1Predictive coefﬁcient for rt+i12345678910Year iEstimateModel-implied (B) Predictor: Mt
+-.4-.3-.2-.10.1Predictive coefﬁcient for r{sub:t+i12345678910Year iEstimateModel-implied
+Note: This figure reports predictive regressions of realized future one-year returns, rt+i on the log price-dividend ratio ( pdt)
+in Panel (A) and the filtered expected-return signal ( cMt) in Panel (B). 90% confidence intervals are constructed using boot-
+strapped standard error.
+11Note that the empirical coefficients are subject to small-sample bias (Stambaugh, 1999). For the pd ratio, the downward bias
+is around 0.02 (comparing the OLS coefficient of −0.04 to the bias-adjusted coefficient in column (1) of Table 1). This bias is
+likely smaller for cMt given its lower persistence. Standard analytical bias corrections rely on stationary predictor dynamics
+and do not directly apply when regressors include nonstationary components.
+12Despite using 150 years of data, these coefficients may be biased away from zero due to the overlapping nature of obser-
+vations (Boudoukh, Israel, and Richardson, 2022). Consistent with this, the empirical coefficients exceed the model-implied
+coefficients in magnitude for the long-horizon regressions.
+20
+--- PAGE 22 ---
+Table 3: Test of Model Predictions: Return Predictability
+r t,t + j = ∑ T
+j= 1 ρ j− 1 r t + j
+1-year 10-year
+(1) (2) (3) (4) (5) (6) (7) (8)
+cM t -0.22** -0.24** -1.16*** -1.17***
+(-3.80) (-4.68) (-5.82) (-6.06)
+[-2.19] [-2.07] [-3.54] [-3.18]
+pd t -0.04 -0.24** -0.23 -1.17***
+(-1.11) (-4.45) (-1.91) (-6.05)
+[-1.09] [-2.05] [-1.38] [-3.18]
+cpd t 0.25* 0.01 1.20** 0.04
+(4.39) (0.23) (5.45) (0.29)
+[1.94] [0.15] [2.50] [0.14]
+ˆc t -0.26 -0.08 -0.91** -0.04
+(-2.64) (-0.80) (-2.53) (-0.11)
+[-1.51] [-0.59] [-1.52] [-0.07]
+ˆε c,t -0.21 -0.24 0.42 0.28
+(-0.61) (-0.73) (0.43) (0.28)
+[-0.31] [-0.36] [0.45] [0.30]
+Observations 151 151 151 151 142 142 142 142
+R 2 0.01 0.07 0.06 0.07 0.07 0.35 0.34 0.35
+Adj. R 2 0.00 0.04 0.05 0.04 0.06 0.33 0.34 0.33
+Model-implied coefficients:
+M t -0.20 -0.20 -0.89 -0.89
+{ 0.83 } { 0.72 } { 0.41 } { 0.45 }
+pd t -0.04 -0.20 -0.18 -0.89
+{ 0.93 } { 0.72 } { 0.74 } { 0.45 }
+pd t 0.20 0.00 0.89 0.00
+{ 0.70 } { 0.88 } { 0.52 } { 0.89 }
+c t -0.15 0.00 -0.67 0.00
+{ 0.52 } { 0.56 } { 0.69 } { 0.94 }
+ε c,t -0.03 0.00 -0.11 0.00
+{ 0.78 } { 0.72 } { 0.57 } { 0.77 }
+Note: This table tests Prediction 1 and 2 and reports predictive regressions of realized returns, ∑T
+j=1 ρ j−1rt+j, over 1-year
+and 10-year horizons. Independent variables include the filtered expected-return signal ( cMt), log price-dividend ratio ( pdt),
+and filtered cash-flow noise components ( c¯pdt, ˆct, ˆεc,t), derived from full-sample parameter estimates (1871–2022). The top
+panel reports OLS regression coefficients, t-stats based on Newey-West standard errors in round brackets, and t-stats based
+on bootstrapped standard errors in square brackets. The bottom panel reports the model-implied (analytical) coefficient and
+the p-value (in curly brackets) for the test H0 : β = βanalytical versus H1 : β ̸= βanalytical, i.e., the probability—under H0—of
+a test statistic at least as extreme as the one observed. Significance levels based on bootstrapped standard errors: *(p<0.10),
+**(p<0.05), ***(p<0.01).
+21
+--- PAGE 23 ---
+Finally, Figure 5 examines the term structure of expected returns. Because expected returns are
+autoregressive, the model predicts that the slope coefficient in regressions of future one-year returnsrt+j
+on current information decays geometrically with the horizon j, at rate ρj−1
+µ /(1 − ρρµ ). Panel A uses pdt
+as the predictor; Panel B uses cMt. In both cases, the empirical slope coefficients decline with horizon,
+tracking the model-implied decay closely.
+4.3 Out-of-Sample Return Predictability
+We next test the out-of-sample performance of the trend-cycle model. We follow the methodology of
+Goyal and Welch (2008), estimating the model in real time using an expanding window and comparing
+forecasts against the expanding historical mean benchmark. We focus on their prominent post-1965
+evaluation period—an era of materially higher trend growth where traditional ratios have performed
+most poorly.
+Table 4 reports the results. Panels A and B report the in-sample R2 and out-of-sample R2
+OOS, respec-
+tively. The trend-cycle model delivers R2
+OOS of 8.90% for one-year and 22.38% for five-year raw returns,
+both significant at the 5% level; excess return results are comparable at 9.12% and 16.78%. Traditional
+valuation ratios, by contrast, uniformly fail: pd and cape produce R2
+OOS of −1.82% and −2.50% for raw
+returns (Table 1), with neither approaching statistical significance.
+Notably, the out-of-sample R2
+OOS is remarkably close to—and in some cases exceeds—the post-1965
+in-sample R2: for example, 8.90% versus 7.65% for one-year raw returns and 22.38% versus 19.86% for
+five-year raw returns. This near-parity is striking, and reflects two offsetting forces: in-sample estima-
+tion benefits from forward-looking parameter estimates but faces a tougher full-sample mean bench-
+mark, whereas the out-of-sample procedure uses only real-time information but is evaluated against the
+less demanding expanding historical mean.
+Figure 6 illustrates the mechanism in real time. Panel (A) plots the cumulative difference in squared
+forecast errors between the historical mean and each predictor, where an upward slope indicates outper-
+formance. The trend-cycle model accumulates gains almost monotonically, whereas pd and cape begin
+underperforming the historical mean from the early 1980s and mid-1990s, respectively.
+Panel (B) reveals the source of this divergence. The trend-cycle expected return is stationary by con-
+struction: it fluctuates around its long-run mean, spiking during market stress—the 1970s stagflation,
+the 2008 financial crisis—and compressing during booms, consistent with countercyclical risk premia.
+The trend-cycle model, by explicitly accounting for time variation in gt, isolates this stationary sig-
+nal even as valuation ratios drift far from historical norms. The pd prediction, by contrast, is nearly
+flat, its slope coefficients severely attenuated—a direct manifestation of Proposition 1. As trend growth
+22
+--- PAGE 24 ---
+Figure 6: Out-of-Sample Return Predictability
+(A) Cumulative SSE Differences
+-1001020Cumulative SSE difference (%)19661980199420082022Expected 1-year Return (Trend-Cycle)Log(CAPE)Log(PD)
+(B) 1-year Return Prediction
+-505101520Predicted return (%)19661980199420082022Expected 1-year Return (Trend-Cycle)Log(CAPE)Log(PD)Historical Mean
+Note: This figure shows the out-of-sample return prediction performance for various predictors. Panel (A) plots the cumulative
+difference in squared forecast errors between the historical mean benchmark and each predictor, ∑t
+
+(rt+1 − ¯rt)2 − (rt+1 −
+brOOS
+t+1 )2
+, so that positive values indicate the predictor outperforms the benchmark. Panel (B) plots the out-of-sample return
+predictions,brOOS
+t+1 , alongside the expanding historical mean. The predictors are log (PD), log(CAPE ), and the expected 1-year
+return from the trend-cycle model estimated using an expanding window. The evaluation sample is annual, spanning 1966–
+2022. All forecasts are plotted at the year to which the predicted return corresponds.
+23
+--- PAGE 25 ---
+Table 4: Return Predictability: In- and Out-of-Sample R2
+Raw Returns Excess Returns
+1-yr 5-yr 1-yr 5-yr
+Panel A: In-Sample R 2 (%)
+Full sample 2.37% 15.31% 3.87% 21.24%
+Post-1965 7.65% 19.86% 8.13% 17.22%
+Panel B: Out-of-Sample R 2
+OOS (%)
+Post-1965 8.90% ∗∗ 22.38% ∗∗ 9.12% ∗∗ 16.78% ∗∗
+[0.020] [0.021] [0.013] [0.033]
+Note: Panel A reports in-sample R2 and Panel B reports out-of-sample R2
+OOS for expected returns implied by the trend-cycle
+model at 1- and 5-year horizons. Multi-year returns are discounted at ρ = 0.96. The out-of-sample estimates are obtained by
+re-estimating the trend-cycle model using an expanding window starting in 1965. Realized excess returns subtract cumulated
+future three-month Treasury bill rates over the forecast horizon. Model-implied excess returns subtract the current annualized
+three-month bill rate projected over the horizon assuming a flat term structure, discounted atρ. Stars denote significance of the
+Clark and West (2007) MSFE-adjusted statistic with Newey–West standard errors (h − 1 lags); p-values in brackets. ∗ p < 0.10;
+∗∗ p < 0.05; ∗∗∗ p < 0.01.
+drifted permanently higher over the post-war period, valuation ratios rose in tandem, yet the univariate
+predictive regression—unable to distinguish higher growth from lower discount rates—systematically
+underpredicted returns.
+In sum, where conventional regressions fail to beat the historical average out-of-sample, the trend-
+cycle model—by explicitly filtering out the nonstationary trend and cash-flow cycle—isolates a station-
+ary expected-return signal that remains informative in real time, even as valuation ratios drift far from
+historical norms.
+5 Asset Pricing Implications
+Our model has several implications for expected returns and valuation ratios. We explore these next.
+5.1 Model Implications
+Time-variation in Expected Returns Our model produces an estimate for the amount of time-variation
+in expected returns. The volatility of expected returns over j periods is given by
+σ(Et[rt,t+j]) = 1 − (ρ ρµ )j
+1 − ρ ρµ
+σµq
+1 − ρ2µ
+. (24)
+24
+--- PAGE 26 ---
+The second term, σµ /
+q
+1 − ρ2µ , is the unconditional volatility of the one-period expected return µ t. The
+first term is a horizon multiplier, increasing in both the forecast horizon j and the persistence ρµ . Be-
+cause expected returns are persistent, a shift inµ t propagates into future periods, so that the cumulative
+j-period expected return inherits a magnified version of the same shock. As j → ∞, the multiplier
+converges to 1/(1 − ρ ρµ ).
+Panel A of Table 5 reports the implied volatilities using our parameter estimates. The one-year
+expected return has a volatility of 6.1%. The horizon-multiplier effect raises the volatility of cumula-
+tive 5-year (10-year) expected returns to 20.4% (27.1%). These estimates imply substantially more time-
+variation in expected returns than standard predictive regressions suggest. Combining the univariate
+slope estimate of −0.04 (Table 3) with the standard deviation of the pd ratio of 0.46 implies a volatil-
+ity of one-year expected returns of only 1.84%—more than three times smaller than our model-implied
+estimate.13 The discrepancy is a direct consequence of the attenuation bias documented in Section 4: be-
+cause the pd ratio embeds cash-flow trend and cycle components, the univariate slope is biased toward
+zero, compressing the implied variation in expected returns.
+Variance Decompositions of Valuation Ratios. A central question in asset pricing is whether discount
+rate variation accounts for the bulk of stock price movements (e.g., Shiller, 1981; Cochrane, 2011). Our
+model reveals that the answer depends on the horizon.
+Since pdt = δ + pd(gt) + Mt + Ct in our model, we can decompose its variance as
+1 = bpd + bM + bC, where
+bpd = Var(pd(gt))
+Var(pdt) , bM = Var(Mt)
+Var(pdt) , and bC = Var(Ct)
+Var(pdt).
+(25)
+Variation in pdt is thus explained by three components: the steady-state pd ratiopdt, the expected-return
+cycle Mt, and the cash-flow cycle Ct. Importantly, the processes for expected returns and the cash-flow
+cycle are stationary, so their variances are independent of the sample length T. By contrast, pdt is a
+function of the random walk gt, so its variance grows with the horizon T over which it is computed. We
+show in the appendix that
+Var
+ 
+pd(gt)
+
+=
+σ2
+g · T
+(1 − ρ)2 + 1
+2
+ρ2
+(1 − ρ)4 σ4
+g · T2, (26)
+which is increasing in T. Intuitively, because shocks to trend growth are permanent, they accumulate
+13If Et[rt+1] = a + b pdt, then σ(Et[rt+1]) = |b| · σ(pdt).
+25
+--- PAGE 27 ---
+Table 5: Time-variation in Expected Returns and Variance Decompositions
+Panel A: Volatility of expected returns
+Expected return over horizon j
+j=1-year j=5-year j=10-year j= ∞
+σ ( E t [r t,t + j ]) 0.061 0.204 0.271 0.304
+Panel B: Decomposition of pd t
+Horizon (years)
+Cov ( M t , pd t )
+Var ( pd t )
+Cov ( C t , pd t )
+Var ( pd t )
+Cov ( pd t , pd t )
+Var ( pd t )
+T=1 0.84 0.14 0.02
+T=10 0.72 0.12 0.16
+T=50 0.44 0.08 0.48
+T=150 0.22 0.04 0.74
+Panel C: Decomposition of pd t − pd t
+Horizon (years)
+Cov ( M t , pd t − pd t )
+Var ( pd t − pd t )
+Cov ( C t , pd t − pd t )
+Var ( pd t − pd t )
+∀ T 0.85 0.15
+Panel D: Persistence
+Horizon (years) ϕ pd ϕ M ϕ C ϕ pd
+T=1 0.85 0.83 0.90 1.00
+T=10 0.87 0.83 0.90 1.00
+T=50 0.92 0.83 0.90 1.00
+T=150 0.96 0.83 0.90 1.00
+Note: This table reports model-implied estimates for the volatility of the expected returns (Panel A), variance decompositions
+of pdt (Panel B), variance decompositions of pdt − pdt (Panel C), and annual AR(1) coefficients (Panel D).
+rather than wash out.
+Panel B of Table 5 implements these decompositions using our parameter estimates. The results
+reveal that the source of valuation-ratio variation depends critically on the horizon. Over short and
+medium horizons, expected returns dominate: at a 1-year horizon, shifts in expected returns account
+for 84% of the variation in pdt, while the cash-flow cycle explains 14% and the trend pd ratio just 2%.
+As the horizon lengthens, however, the trend component becomes increasingly important. Over a 150-
+year horizon, 74% of the variation in pdt is attributable to shifts in trend growth. The contributions of
+expected returns and the cash flow cycle shrink to 22% and 4%, respectively.
+While the contribution of trend growth rises with the horizon, the relative shares of expected returns
+and the cash-flow cycle remain fixed. This observation connects to the influential Campbell and Shiller
+26
+--- PAGE 28 ---
+(1988) variance decompositions of the pd ratio, which are typically performed around a fixed sample
+mean, implicitly assuming stationarity (e.g., Cochrane, 2011). Our results suggest these decompositions
+should instead be performed around a time-varying steady state. Decomposing the transitory deviation
+pdt − pdt yields
+1 = Var(Mt)
+Var(pdt − pdt) + Var(Ct)
+Var(pdt − pdt)
+. (27)
+Panel C shows that, around this time-varying steady state, expected returns explain 85% of stationary
+valuation-ratio movements at all horizons, with the cash-flow cycle accounting for the remaining 15%.
+Taken together, these results speak directly to the analysis of Shiller (1981) and the subsequent cri-
+tiques by Kleidon (1986) and Marsh and Merton (1986). Shiller (1981) argued that the volatility of aggre-
+gate stock prices far exceeds that of ex-post rational pricesP∗, constructed by discounting future realized
+cash flows at a constant rate. However, this conclusion rests on detrending dividends with a constant,
+full-sample growth rate. As Kleidon (1986) emphasizes, such ex-post detrending suppresses the vari-
+ance of fundamentals by construction: imposing a deterministic trend on an inherently non-stationary
+process removes low-frequency variation in growth expectations, so that price movements reflecting
+stochastic shifts in gt are misclassified as excess volatility.
+Our results offer a quantitative resolution, bringing 150 years of stock-market data to bear within
+a present-value framework. Building on the minority view of Kleidon (1986) and Barsky and De Long
+(1993), we find that in the long run the bulk of valuation-ratio variation is driven by cash flow growth.
+At the same time, consistent with the prevailing interpretation following Shiller (1981), most short- to
+medium-run variation is “excessive” and reflects shifts in expected returns (or “discount rates” under
+rational expectations).
+The Persistence of Valuation Ratios. Our model also yields a direct prediction for the persistence of
+the pd ratio. Define the AR(1) coefficient of a variable x as ϕx = Cov(xt, xt−1)/Var(xt−1). In our model,
+the persistence of pdt is a variance-weighted average of its components’ individual persistences:
+ϕpd = ϕpd · bpd + ϕM · bM + ϕC · bC. (28)
+The weights bpd, bM, and bC are the variance shares from the decomposition above. The two stationary
+components, Mt and Ct, have annual persistences of 0.83 and 0.90, respectively. Because pdt is driven
+by the random walk gt, its AR(1) coefficient is approximately 1.
+An interesting result emerges. As the horizon T increases, the random-walk component pdt ac-
+27
+--- PAGE 29 ---
+counts for a growing share of the variance of pdt, pulling the weighted-average persistence upward. At
+short horizons, most variation in pdt is driven by expected returns, so the persistence of the pd ratio is
+close to that of Mt—for example, 0.85 at a one-year horizon. Over a 150-year horizon, the near-unit-root
+trend component dominates, and the persistence of pdt rises to approximately 0.96.
+This addresses a long-standing puzzle in asset pricing: why are valuation ratios so extremely per-
+sistent when most theories predict discount-rate variation at business-cycle frequencies, implying sub-
+stantially lower persistence? Our decomposition provides a resolution. The persistence of the expected-
+return signal Mt is moderate ( ϕM = 0.83), consistent with models that link discount rates to cyclical
+risk factors. The high observed persistence of pdt does not reflect slow-moving discount rates; rather,
+it is inherited from the permanent trend-growth component. Once this component is stripped out, the
+dynamics of expected returns align more closely with those implied by standard asset pricing theories.
+5.2 Cash Flow Predictability
+Our model implies that cash-flow growth is predictable at both short and long horizons. Short-run
+predictability is established (Van Binsbergen and Koijen, 2010; Koijen and Van Nieuwerburgh, 2011),
+and we confirm it in our setting (results not reported). We focus here on long-horizon cash-flow growth.
+Table 6 shows that long-run cash flow growth is highly predictable. Column (1) regresses 10-year
+dividend growth, ∆dt,t+10 = ∑10
+j=1 ρ j−1∆dt+j, on the pd ratio and obtains a highly significant coefficient
+of 0.26 (t = 2.73), closely aligned with the model’s prediction of 0.28.
+The logic of our decomposition runs symmetrically to the return predictability results. Just as cash
+flow components of thepd ratio attenuate return forecasts, the expected-return component is noise when
+forecasting cash flows. Replacing the pd ratio with the filtered cash-flow states ˆgt, ˆct, and ˆεc,t should
+therefore strengthen predictive power. Column (2) confirms this: the R2 doubles from 15% to 30%, with
+both trend growth and the cycle entering significantly. The coefficient on trend growth is 37, close to
+the model prediction; the large magnitude reflects the horizon multiplier inherent in projecting 40 quar-
+ters of cumulative growth onto quarterly trend growth. Column (3) adds the filtered expected-return
+signal cMt. If the filter successfully separates cash-flow and discount-rate components, cMt should be
+uninformative for dividend growth. This is precisely what we find.
+These results speak to a central debate in the literature. Cochrane (2008) argues that the absence
+of short-run cash flow predictability—the “dog that did not bark”—indirectly strengthens the case for
+return predictability. As Van Binsbergen and Koijen (2010) show, however, short-run cash flow pre-
+dictability can be restored by leveraging the additional information embedded in a joint state-space
+system of dividends and the pd ratio—although, consistent with our results, it accounts for limited
+28
+--- PAGE 30 ---
+Table 6: Test of Model Predictions: Cash Flow Predictability
+∆ d t,t+ j = ∑ T
+j= 1 ρ j− 1 ∆ d t+ j ρ j pd t+ j
+10-year 20-year 10-year 20-year
+(1) (2) (3) (4) (5) (6) (7) (8)
+pd t 0.26*** 0.47*** 0.46*** 0.22***
+(2.87) (3.26) (7.08) (3.16)
+[2.73] [3.66] [3.23] [1.77]
+ˆg t 36.86*** 37.51*** 73.08*** 75.42***
+(3.34) (3.39) (3.65) (4.20)
+[2.08] [1.91] [2.89] [2.76]
+ˆc t -0.70*** -0.76*** -1.29*** -1.38***
+(-3.69) (-4.00) (-3.97) (-3.95)
+[-2.02] [-2.15] [-3.12] [-3.23]
+ˆε c,t -0.12 -0.06 0.71 0.78
+(-0.25) (-0.12) (1.08) (0.95)
+[-0.16] [-0.08] [1.02] [1.12]
+cM t -0.20 -0.18
+(-1.34) (-0.99)
+[-0.80] [-0.59]
+Observations 142 142 142 132 132 132 142 132
+R 2 0.15 0.30 0.32 0.26 0.48 0.49 0.42 0.17
+Adj. R 2 0.15 0.28 0.30 0.26 0.47 0.47 0.41 0.16
+Model-implied coefficients:
+pd t 0.28 0.46 0.54 0.34
+{0.85 } { 0.90 } { 0.59 } { 0.33 }
+ˆg t 33.10 33.10 55.25 55.25
+{0.83 } { 0.82 } { 0.48 } { 0.46 }
+ˆc t -0.59 -0.59 -0.72 -0.72
+{0.77 } { 0.64 } { 0.17 } { 0.12 }
+ˆε c,t 0.21 0.21 0.14 0.14
+{0.67 } { 0.73 } { 0.42 } { 0.36 }
+cM t 0.00 0.00
+{0.43 } { 0.56 }
+Note: This table reports predictive regressions of realized dividend growth, ∑T
+j=1 ρ j−1∆dt+j, over 10-year and 20-year hori-
+zons. Independent variables include the log price-dividend ratio ( pdt), the filtered cash-flow states ( ˆ¯gt, ˆct, ˆεc,t) and the filtered
+expected-return signal (cMt), derived from full-sample parameter estimates (1871–2022). The top panel reports OLS regression
+coefficients, Newey-West standard errors in round brackets, and bootstrapped standard errors in square brackets. The bottom
+panel reports the model-implied (analytical) coefficient and the p-value (in curly brackets) for the test H0 : β = βanalytical ver-
+sus H1 : β ̸= βanalytical, i.e., the probability—under H0—of a test statistic at least as extreme as the one observed. Significance
+levels based on bootstrapped standard errors: *(p<0.10), **(p<0.05), ***(p<0.01).
+29
+--- PAGE 31 ---
+variation at short horizons. We build on this approach but allow for a permanent component in trend
+growth, which reveals that cash flows are in fact highly predictable at longer horizons, as small trend
+shocks accumulate over time. Moreover, as Cochrane (2008) himself acknowledges, the “dog that did
+not bark” argument loses force if the pd ratio contains a unit root—precisely the structure our model
+identifies. Cash flow growth may explain little variation at a one-year horizon yet dominate longer-
+horizon variation through its permanent component.
+Cochrane (2011) finds a return coefficient near one using 15-year returns over 1947–2009, leaving
+little room for cash flows. With an effective sample window of roughly 50 years, our model implies
+that discount rates account for roughly half of pd variation —a substantial share, but not all. However,
+as Boudoukh, Israel, and Richardson (2022) highlight, the short sample underlying Cochrane’s result
+rests on only three to four independent observations, a setting in which overlapping-regression biases
+can inflate the return coefficient. Our model predicts that as the sample lengthens, the cash flow share
+should rise and the return share should decline, as trend shocks accumulate.
+Consistent with this, in our ∼150-year sample, 10-year returns and cash flow growth explain just
+23% and 26% of pd variation, respectively (model-implied: 18% and 28%). The remaining variation is
+absorbed by the future price-dividend ratio ρT pdt+T, which accounts for 46% of pd variation at the 10-
+year horizon (column 7).14 The model attributes this largely to the trend growth component. Consistent
+with this interpretation, at 20 years cash flow growth explains 47% of pd variation (model-implied:
+46%), as trend growth increasingly dominates. Across all specifications, the data do not reject a single
+model-implied restriction.
+6 Extensions
+Our trend-cycle model makes two choices: it uses dividends as the cash flow measure and a constant
+steady-state expected return ¯µ . This section examines sensitivity to each assumption and confirms that
+the core findings are robust.
+Section 6.1 re-estimates the model using earnings. Section 6.2 allows ¯µ to follow a random walk, ad-
+dressing the possibility that the baseline misattributes declining expected returns to rising trend growth.
+In both cases, filtered trend growth is largely unchanged, confirming that the secular rise in valuation
+ratios is primarily a cash-flow phenomenon. When ¯µ is allowed to drift, it rises modestly from roughly
+7% per annum in the pre-1900s to 8-8.5% by the 1980s—the opposite of what one would expect if declin-
+ing discount rates were driving valuations higher. Section 6.3 shows that in- and out-of-sample return
+14Note that if the price-dividend ratio contains a unit-root component, the Campbell and Shiller (1988) log-linearization be-
+comes less accurate (Lettau and Van Nieuwerburgh, 2008). As a result, the predictive coefficients on cash-flow growth,
+returns, and the future price-dividend ratio need not sum exactly to one.
+30
+--- PAGE 32 ---
+predictability is robust across specifications.
+6.1 Trend-Cycle Model for Earnings
+Figure 7: Trend-Cycle Model – Earnings
+(A) Payout Ratio
+0-.2-.4-.6-.8-1Log Payout Ratio18801900192019401960198020002020Trailing 10-year Average Payout RatioSample Mean Payout Ratio (B) Trend
+-20246Log cash flows18801900192019401960198020002020EarninigsTrend (In-Sample)
+(C) Quarterly Trend Growth
+0.511.522.5Quarterly Trend growth (%)18801900192019401960198020002020BaselineEarnings (D) Expected 1-year Returns
+-100102030Expected 1-year Returns (%)18801900192019401960198020002020BaselineEarnings
+Note: This figure compares the trend-cycle model based on dividends (Baseline) to an earnings-based specification that as-
+sumes a constant log payout ratio de, set to the full-sample mean of dt − et, with steady-state expected returns ¯µ fixed at the
+baseline estimate. Panel (A) plots the trailing 10-year average of the log payout ratio against the sample-mean payout ratio
+de. Panel (B) plots log earnings against the filtered earnings trend. Panel (C) plots filtered quarterly trend growth under each
+specification. Panel (D) plots model-implied expected one-year returns under both specifications.
+The stock price is the present value of all future per-share dividends, making dividends per share
+the relevant cash flow for a buy-and-hold investor. However, the secular shift toward share repurchases
+(Grullon and Michaely, 2002; Skinner, 2008) may raise the question of whether dividends fully capture
+the market’s cash-flow generating capacity.
+A shift towards repurchases has two offsetting effects in the dividend model. First, a shift away from
+31
+--- PAGE 33 ---
+dividends towards repurchases depresses realized dividends growth, which the model may interpret
+as lower trend growth in dividends. Second, a declining payout ratio mechanically raises the price-
+dividend ratio, which the model may interpret as signaling higher trend growth in dividends. Because
+these effects work in opposite directions, the net impact on estimated trend growth is ambiguous in the
+dividend model.
+To assess whether this biases our trend growth estimate, we re-estimate the model using earnings
+per share, which are unaffected by payout policy. The trade-off is that earnings are a noisy (and volatile)
+measure of the cash flow that is ultimately relevant to investors—future dividends. The key identity
+linking dividends and earnings is dt = et + det, where det ≡ dt − et is the log payout ratio. If we assume
+a constant steady-state payout ratio de,
+det+j = de + vt+j, vt+j
+i.i.d.∼ (0, σ2
+v ), (29)
+then earnings and dividends share the same non-stationary trend, and the present-value identity for the
+price–earnings ratio takes the same form as for the price–dividend ratio (see Appendix G for the full
+derivation):
+pet − pet ≈ δ +
+∞
+∑
+j=1
+ρj−1 Et
+
+∆et+j − gt
+
+−
+∞
+∑
+j=1
+ρj−1 Et
+
+rt+j−1,t+j − ¯µ
+
+, (30)
+where pet ≡ pdt + de is the steady-state log price–earnings ratio. The payout ratio enters only through
+the constant de, which shifts the steady-state valuation level. To isolate the effect on trend growth, we
+fix ¯µ at the baseline dividend-model estimate and de at the full-sample mean of dt − et.
+The constant-payout assumption is a deliberate modelling choice that makes the test conservative.
+Panel (A) of Figure 7 shows that the trailing 10-year average of det has trended downward, lying above
+de in the first half of the sample and below it in the second. Because the model uses a constant de
+throughout, the implied steady-state PE ratio pet is too high when the payout ratio has fallen below its
+mean. With ¯µ fixed, the filter can only reconcile this by lowering pdt—that is, by reducing estimated
+trend growth. The earnings specification therefore understates trend growth in the post-repurchase era,
+if anything.
+Figure 7 confirms that our state estimates are robust. Filtered quarterly trend growth from the
+earnings-based specification closely tracks the dividend-based baseline (Panel C), though it lies very
+slightly below it in later periods—consistent with the conservative bias. Model-implied expected one-
+year returns are nearly identical across specifications (Panel D). In Section 6.3, we estimate the earnings-
+based model with ¯µ freely estimated by MLE and show that its in- and out-of-sample return predictabil-
+32
+--- PAGE 34 ---
+ity is comparable to the dividend-based baseline.
+6.2 Drifting Steady-State Expected Returns
+A natural concern is that the secular rise in valuation ratios reflects declining expected returns rather
+than rising trend growth, and that by holding ¯µ fixed, the baseline misattributes the former to the latter.
+To address this, we replace the constant ¯µ with a random walk:
+µ t = ¯µ t + ρµ ( ¯µ t−1 − ¯µ t−1) + ϵµ ,t, εµ ,t ∼ N (0, σ2
+µ )
+¯µ t = ¯µ t−1 + ε ¯µ ,t, ε ¯µ ,t ∼ N (0, σ2
+¯µ ),
+(31)
+so that expected returns µ t mean-revert around a slowly evolving long-run level ¯µ t. The baseline is
+nested as σ¯µ = 0. Full estimation details are in Appendix H.
+Figure 8 compares the two specifications. Panel (A) shows that filtered trend growth is similar
+regardless of whether steady-state expected returns drift, confirming that trend growth is well-identified
+by the joint dynamics of dividends and prices.
+Panel (B) plots steady-state expected returns. In the drifting specification, ¯µ t rises from roughly 7%
+per annum at the start of the sample to 8–8.5% by the 1980s, closely tracking the expanding-window
+mean of realized returns. While rising expected returns and rising pd ratios may seem contradictory,
+rearranging the Gordon growth model to express returns as r = g + D/P provides the intuition: the
+surge in trend growth is sufficiently large to allow both expected returns and valuations to rise simul-
+taneously. This reinforces a central conclusion of the paper: the non-stationarity in valuation ratios is
+primarily a cash-flow phenomenon.
+Although both models produce similar trend growth paths, the baseline assumes a higher ¯µ pre-
+1980. How can both satisfy the valuation identity? The answer lies in the expected return cycle. Rear-
+ranging the identity:15
+pdt − pdt| {z }
+Steady-state valuation gap
+≈ − 1
+1 − ρρµ
+(µ t − ¯µ )
+| {z }
+Expected return cycle
+− 1 − ρc
+1 − ρρc
+ct + 1 − ρ
+1 − ρρc
+θc εc,t
+| {z }
+Cash flow cycle
+. (32)
+In the drifting specification, a lower ¯µ t in the early sample produces a higher pdt, keeping the valuation
+gap near zero. In the baseline, the constant (and higher) ¯µ creates a positive valuation gap, which
+the model absorbs by driving the expected return cycle negative ( µ t − ¯µ < 0). Intuitively, the baseline
+model offsets a steady-state expected return in the earlier periods that is too high by lowering the cyclical
+15For simplicity, we suppress the Jensen’s inequality termδ, which is close to zero.
+33
+--- PAGE 35 ---
+Figure 8: Trend-Cycle Model – Drifting Steady-State Expected Returns
+(A) Quarterly Trend Growth
+0.511.522.5Quarterly Trend growth (%)18801900192019401960198020002020BaselineDrifting Steady-State Returns (B) Quarterly Steady-State Expected Returns
+0.511.522.5Quarterly Returns (%)18801900192019401960198020002020BaselineDrifting Steady-State ReturnsCumulative Average Realized Returns
+(C) pd
+22.533.544.5518801900192019401960198020002020Log(PD)pd-bar (Baseline)pd-bar (Drifting Steady-State Returns) (D) Expected 1-year Returns
+-100102030Expected 1-year Returns (%)18801900192019401960198020002020BaselineDrifting Steady-State Returns
+Note: This figure compares the baseline model, in which the long-run mean of expected returns ¯µ is constant, to the extended
+model of Appendix H, in which ¯µ t follows a random walk. Panel (A) plots filtered quarterly trend dividend growth gt under
+each specification. Panel (B) plots the filtered long-run expected return¯µ (baseline) and ¯µ t (extended) alongside the expanding-
+window average quarterly realized returns. Panel (C) compares the observed log price–dividend ratio to the steady-state
+valuation ratio pdt implied by each model. Panel (D) plots model-implied expected one-year returns under both specifications.
+component on average.
+This distinction matters most at short horizons, where the cycle carries more weight. Panel (D)
+shows that while one-year expected returns co-move strongly across models, their levels differ: pre-
+1980s one-year expected returns average around 5.2% per annum in the baseline versus 7% under the
+drifting specification. At longer horizons these differences diminish as the cycle attenuates. Section 6.3
+evaluates return predictability across both specifications.
+34
+--- PAGE 36 ---
+Table 7: Model Extensions: In and Out-of-Sample R2
+Raw Returns Excess Returns
+1-yr 5-yr 1-yr 5-yr
+Panel A: In-Sample R 2 (%)
+Full sample
+Trend-cycle model (dividends) 2.37% 15.31% 3.87% 21.24%
+Trend-cycle model (earnings) 2.58% 10.38% 3.77% 15.31%
+Trend-cycle model (dividends; drifting ¯µ ) 3.04% 14.52% 4.70% 21.58%
+Post-1965
+Trend-cycle model (dividends) 7.65% 19.86% 8.13% 17.22%
+Trend-cycle model (earnings) 6.28% 17.70% 6.57% 16.19%
+Trend-cycle model (dividends; drifting ¯µ ) 7.57% 18.98% 8.00% 15.99%
+Panel B: Out-of-Sample R 2
+OOS (%)
+Post-1965
+Trend-cycle model (dividends) 8.90% ∗∗ 22.38% ∗∗ 9.12% ∗∗ 16.78% ∗∗
+[0.020] [0.021] [0.013] [0.033]
+Trend-cycle model (earnings) 7.90% ∗∗ 15.62% ∗∗ 7.92% ∗∗∗ 11.32% ∗
+[0.018] [0.023] [0.006] [0.056]
+Trend-cycle model (dividends; drifting ¯µ ) 8.10% ∗∗ 20.16% ∗∗ 8.35% ∗∗ 14.70% ∗∗
+[0.024] [0.026] [0.015] [0.038]
+Note: This table compares in-sample R2 (Panel A) and out-of-sample R2
+OOS (Panel B) across three specifications of the trend-
+cycle model: the baseline using dividends, an earnings-based specification with ¯µ freely estimated by MLE, and a specification
+allowing ¯µ to follow a random walk. All specifications report expected returns at 1- and 5-year horizons, with multi-year
+returns discounted at ρ = 0.96. The out-of-sample estimates are obtained by re-estimating the trend-cycle model using an
+expanding window starting in 1965. Realized excess returns subtract cumulated future three-month Treasury bill rates over
+the forecast horizon. Model-implied excess returns subtract the current annualized three-month bill rate projected over the
+horizon assuming a flat term structure, discounted at ρ. Stars denote significance of the Clark and West (2007) MSFE-adjusted
+statistic with Newey–West standard errors (h − 1 lags); p-values in brackets. ∗ p < 0.10; ∗∗ p < 0.05; ∗∗∗ p < 0.01.
+6.3 Model Extensions: Return Predictability
+Table 7 evaluates return predictability across three trend-cycle specifications: the baseline dividend
+model, an earnings-based variant, and a dividend model with drifting ¯µ .16 Forecasts are generated
+in real time using an expanding-window procedure beginning in 1965, and performance is measured by
+R2
+OOS relative to the expanding historical-mean benchmark.
+The central finding is that predictability is robust across specifications. All three models deliver pos-
+itive and statistically significant R2
+OOS at both horizons for both raw and excess returns. For raw returns,
+16The earnings-based specification fixes the log payout ratiode at the expanding-window mean ofdt − et and estimates ¯µ freely
+by MLE.
+35
+--- PAGE 37 ---
+the baseline dividend model achieves 8.90% at one year and 22.38% at five years; the earnings-based
+model delivers 7.90% and 15.62%; and the drifting- ¯µ specification yields 8.10% and 20.16%. Excess re-
+turn results are comparable, ranging from 7.92% to 9.12% at one year and 11.32% to 16.78% at five years.
+In all cases, we reject equal predictive accuracy at conventional levels using the Clark and West (2007)
+test. As with the baseline, out-of-sample R2
+OOS is remarkably close to—and in some cases exceeds—the
+post-1965 in-sample R2 across all three specifications. Despite differences in the cash-flow measure and
+the assumed dynamics of steady-state expected returns, each specification isolates a real-time expected-
+return signal that materially improves upon the historical-mean forecast. The uniformity of these results
+suggests that the trend-cycle decomposition captures genuine features of the data-generating process,
+rather than artifacts of a particular specification.
+7 Conclusion
+Our results offer a refinement of the Shiller (1981) excess volatility puzzle. At short and medium hori-
+zons, discount rate variation accounts for roughly 75% of transitory movements in the price-dividend
+ratio—consistent with prices being excessively volatile relative to near-term fundamentals. At long-
+run horizons, however, the decomposition reverses: now shifts in permanent trend growth account
+for nearly three-quarters of price-dividend variation over the last ∼150 years. Our results suggest that
+both Shiller (1981) and his critics (Kleidon, 1986; Marsh and Merton, 1986) were right, but at different
+horizons.
+Because valuation ratios conflate expected returns with cash flow trends and cycles, standard pre-
+dictive regressions suffer from severe attenuation bias. By jointly filtering cash flows and prices within
+a present-value framework, we purge this noise and recover expected-return estimates that deliver sub-
+stantial predictive power—both in- and out-of-sample—where standard valuation ratios uniformly fail.
+The apparent weakness of return predictability is an artifact of measurement error: once cash flow trends
+and cycles are filtered out, the stock market is, in fact, highly predictable.
+Attributing the unit-root component of valuation ratios to trend growth also eases a long-standing
+challenge for discount-rate theories, which struggle to match the pronounced persistence of valuation
+ratios: it leaves a moderately persistent, stationary expected-return process. More broadly, models fea-
+turing permanent shifts in cash flow growth—whether through rational channels (Bansal and Yaron,
+2004) or behavioral ones (Barsky and De Long, 1993; Bordalo, Gennaioli, Porta, and Shleifer, 2024)—are
+promising avenues for jointly explaining the long-run cash flow driven variation in stock price ratios
+and the excess volatility that remains at shorter horizons.
+36
+--- PAGE 38 ---
+References
+Amihud, Yakov, and Clifford M Hurvich, 2004. Predictive regressions: A reduced-bias estimation
+method. Journal of Financial and Quantitative Analysis 39, 813–841.
+Ang, Andrew, and Geert Bekaert, 2007. Stock return predictability: Is it there?. The Review of Financial
+Studies 20, 651–707.
+Bai, Jushan, and Pierre Perron, 1998. Estimating and testing linear models with multiple structural
+changes. Econometrica pp. 47–78.
+Bansal, Ravi, and Amir Yaron, 2004. Risks for the long run: A potential resolution of asset pricing puz-
+zles. The journal of Finance 59, 1481–1509.
+Barro, Robert J, 2006. Rare disasters and asset markets in the twentieth century. The Quarterly Journal
+of Economics 121, 823–866.
+Barsky, Robert B., and J. Bradford De Long, 1993. Why does the stock market fluctuate?. The Quarterly
+Journal of Economics 108, 291–311.
+Beveridge, Stephen, and Charles R Nelson, 1981. A new approach to decomposition of economic time
+series into permanent and transitory components with particular attention to measurement of the
+‘business cycle’. Journal of Monetary economics 7, 151–174.
+Bordalo, Pedro, Nicola Gennaioli, Rafael La Porta, and Andrei Shleifer, 2024. Belief overreaction and
+stock market puzzles. Journal of Political Economy 132, 1450–1484.
+Boudoukh, Jacob, Ronen Israel, and Matthew Richardson, 2022. Biases in long-horizon predictive re-
+gressions. Journal of financial economics 145, 937–969.
+Boudoukh, Jacob, Roni Michaely, Matthew Richardson, and Michael R Roberts, 2007. On the importance
+of measuring payout yield: Implications for empirical asset pricing. The Journal of Finance 62, 877–
+915.
+Boudoukh, Jacob, Matthew Richardson, and Robert F Whitelaw, 2008. The myth of long-horizon pre-
+dictability. The Review of Financial Studies 21, 1577–1605.
+Brav, Alon, John R Graham, Campbell R Harvey, and Roni Michaely, 2005. Payout policy in the 21st
+century. Journal of financial economics 77, 483–527.
+Campbell, John Y, 2017. Financial decisions and markets: a course in asset pricing Princeton University
+Press.
+, and John H Cochrane, 1999. By force of habit: A consumption-based explanation of aggregate
+stock market behavior. Journal of political Economy 107, 205–251.
+Campbell, John Y., and Robert J. Shiller, 1987. Cointegration and tests of present value models. Journal
+of Political Economy 95, 1062–1088.
+37
+--- PAGE 39 ---
+Campbell, John Y, and Robert J Shiller, 1988. The dividend-price ratio and expectations of future divi-
+dends and discount factors. The Review of Financial Studies 1, 195–228.
+Campbell, John Y, and Samuel B Thompson, 2008. Predicting excess stock returns out of sample: Can
+anything beat the historical average?. The Review of Financial Studies 21, 1509–1531.
+Clark, Peter K., 1987. The cyclical component of U.S. economic activity. Quarterly Journal of Economics
+102, 797–814.
+Clark, Todd E, and Kenneth D West, 2007. Approximately normal tests for equal predictive accuracy in
+nested models. Journal of econometrics 138, 291–311.
+Cochrane, John H, 2008. The dog that did not bark: A defense of return predictability. The Review of
+Financial Studies 21, 1533–1575.
+, 2011. Presidential address: Discount rates. The Journal of finance 66, 1047–1108.
+Durbin, James, and Siem Jan Koopman, 2001. Time Series Analysis by State Space Methods Oxford
+University Press: Oxford.
+Gabaix, Xavier, 2012. Variable rare disasters: An exactly solved framework for ten puzzles in macro-
+finance. The Quarterly journal of economics 127, 645–700.
+Goetzmann, William N, and Philippe Jorion, 1993. Testing the predictive power of dividend yields. The
+Journal of Finance 48, 663–679.
+Golez, Benjamin, and Peter Koudijs, 2018. Four centuries of return predictability. Journal of Financial
+Economics 127, 248–263.
+Gorbenko, Alexander S, and Ilya A Strebulaev, 2010. Temporary versus permanent shocks: Explaining
+corporate financial policies. The Review of Financial Studies 23, 2591–2647.
+Goyal, Amit, and Ivo Welch, 2008. A comprehensive look at the empirical performance of equity pre-
+mium prediction. The Review of Financial Studies 21, 1455–1508.
+, and Athanasse Zafirov, 2024. A comprehensive 2022 look at the empirical performance of equity
+premium prediction. The Review of Financial Studies 37, 3490–3557.
+Grullon, Gustavo, and Roni Michaely, 2002. Dividends, share repurchases, and the substitution hypoth-
+esis. the Journal of Finance 57, 1649–1684.
+Gryglewicz, Sebastian, Loriano Mancini, Erwan Morellec, Enrique Schroth, and Philip Valta, 2022. Un-
+derstanding cash flow risk. The Review of Financial Studies 35, 3922–3972.
+Harvey, Andrew C., 1985. Trends and cycles in macroeconomic time series. Journal of Business & Eco-
+nomic Statistics 3, 216–227.
+38
+--- PAGE 40 ---
+, 1989. Forecasting, Structural Time Series Models and the Kalman Filter Cambridge University
+Press: Cambridge.
+King, Robert G., Charles I. Plosser, James H. Stock, and Mark W. Watson, 1991. Stochastic trends and
+economic fluctuations. American Economic Review 81, 819–840.
+Kleidon, Allan W, 1986. Variance bounds tests and stock price valuation models. Journal of Political
+Economy 94, 953–1001.
+Koijen, Ralph SJ, and Stijn Van Nieuwerburgh, 2011. Predictability of returns and cash flows. Annu. Rev.
+Financ. Econ. 3, 467–491.
+Lettau, Martin, and Sydney Ludvigson, 2001. Consumption, aggregate wealth, and expected stock re-
+turns. the Journal of Finance 56, 815–849.
+Lettau, Martin, and Stijn Van Nieuwerburgh, 2008. Reconciling the return predictability evidence: The
+review of financial studies: Reconciling the return predictability evidence. The Review of Financial
+Studies 21, 1607–1652.
+Lewellen, Jonathan, 2004. Predicting returns with financial ratios. Journal of Financial Economics 74,
+209–235.
+Lintner, John, 1956. Distribution of incomes of corporations among dividends, retained earnings, and
+taxes. The American economic review 46, 97–113.
+Marsh, Terry A, and Robert C Merton, 1986. Dividend variability and variance bounds tests for the
+rationality of stock market prices. The American Economic Review 76, 483–498.
+Nelson, Charles R, and Myung J Kim, 1993. Predictable stock returns: The role of small sample bias. The
+Journal of Finance 48, 641–661.
+Nelson, Charles R., and Charles I. Plosser, 1982. Trends and random walks in macroeconomic time series:
+Some evidence and implications. Journal of Monetary Economics 10, 139–162.
+Pástor, L’uboš, and Robert F Stambaugh, 2009. Predictive systems: Living with imperfect predictors. The
+Journal of Finance 64, 1583–1628.
+Rapach, David E, Jack K Strauss, and Guofu Zhou, 2010. Out-of-sample equity premium prediction:
+Combination forecasts and links to the real economy. The Review of Financial Studies 23, 821–862.
+Shephard, Neil G., and Andrew C. Harvey, 1990. On the probability of estimating a deterministic com-
+ponent in the local level model. Journal of Time Series Analysis 11, 339–347.
+Shiller, Robert J, 1981. Do stock prices move too much to be justified by subsequent changes in divi-
+dends?. .
+Skinner, Douglas J, 2008. The evolving relation between earnings, dividends, and stock repurchases.
+Journal of financial economics 87, 582–609.
+39
+--- PAGE 41 ---
+Stambaugh, Robert F, 1999. Predictive regressions. Journal of financial economics 54, 375–421.
+Van Binsbergen, Jules H, and Ralph SJ Koijen, 2010. Predictive regressions: A present-value approach.
+The Journal of Finance 65, 1439–1471.
+Watson, Mark W, 1986. Univariate detrending methods with stochastic trends. Journal of monetary eco-
+nomics 18, 49–75.
+40
+--- PAGE 42 ---
+APPENDIX
+A Data Description
+• S&P 500 price index : We obtain the S&P 500 index from Amit Goyal’s website (replication data
+for Goyal and Welch (2008)). This is the S&P 500 as of year-end.
+• S&P 500 dividends: We obtain the S&P 500 annual dividends from Robert Shiller’s website.
+• S&P 500 earnings: We obtain the S&P 500 annual earnings from Robert Shiller’s website.
+• S&P 500 returns: Following Goyal and Welch (2008) and a vast literature, we compute one-year
+returns as Rt+1 = Pt+1+Dt+1
+Pt
+where Dt+1 denotes dividends per S&P share over the past year (paid
+out in year t + 1) and Pt denotes the S&P 500 at the end of year t.
+• Risk-free returns: Risk-free returns are from Amit Goyal’s website.
+A.41
+--- PAGE 43 ---
+B Structural Breaks in Valuation Ratios
+Table A.1: Structural Breaks in Valuation Ratios
+Log(PD) Log(PE) Log(CAPE)
+(1) (2) (3)
+Break Date(s) 1954, 1992 1990 1991
+SupF(0,1) 56.539*** 12.541** 14.644***
+SupF(0,2) 54.980*** 6.652 8.166**
+SupF(1,2) 11.382** 0.714 3.855
+Note: This table reports tests for structural breaks in the mean of three valuation ratios following Lettau and Van Nieuwer-
+burgh (2008): the log price-dividend ratio, the log price-earnings ratio, and the log cyclically adjusted price-earnings ratio. The
+break dates and test statistics are estimated using the Bai and Perron (1998) methodology. The first row reports the estimated
+break dates selected by the sequential procedure. The rows labeled SupF(0,1) and SupF(0,2) report the statistics for testing the
+null hypothesis of no structural breaks against the alternative of one and two breaks, respectively. The row labeled SupF(1,2)
+reports the sequential test statistic for the null hypothesis of one break against the alternative of two breaks. The tests allow
+for serial correlation and heteroskedasticity in the residuals (using quadratic spectral kernel pre-whitening), and the trimming
+parameter is set to 10% of the sample. Significance levels: *(p<0.10), **(p<0.05), ***(p<0.01).
+A.42
+--- PAGE 44 ---
+C Derivations: Present-Value with Trends and Cycles
+C.1 Extended Campbell-Shiller identity
+In this section, we detail the derivation of the log-linear approximation allowing for a random walk
+component of growth rates and returns, following Lettau and Van Nieuwerburgh (2008).
+We start with the definition of the gross return of an asset:
+Rt+1 = Pt+1 + Dt+1
+Pt
+= Dt+1
+Dt
+1 + PDt+1
+PDt
+(A.1)
+where PDt+1 = Pt+1/Dt+1 or in log terms
+rt+1 = ∆dt+1 + log(1 + exp(pdt+1)) − pdt (A.2)
+Campbell-Shiller perform a log-linearization around a constant pd ratio. Crucially, this hinges on sta-
+tionary stochastic processes and is therefore not applicable to our model. In this section, we build on the
+extension of Lettau and Van Nieuwerburgh (2008) allowing for unit root processes.
+Following Lettau and Van Nieuwerburgh (2008), we define the steady-state price–dividend ratio
+(fixing returns and growth rates at their trend values) as
+Rt = ∆Dt
+1 + PDt
+PDt
+. (A.3)
+Re-arranging yields
+PDt = ∆Dt
+Rt − ∆Dt+1
+(A.4)
+Plugging in ∆Dt = exp(gt), Rt = exp ( ¯µ ) (and assuming gt < ¯µ ), we get that the steady-state log
+price-to-dividend ratio is given by:
+pdt = ∆ ¯dt+1 − log(exp(¯rt+1) − ∆ ¯dt+1) (A.5)
+Same as saying
+pdt = gt − log(exp( ¯µ ) − exp(gt)) (A.6)
+Therefore it must also hold that
+¯rt+1 = ∆ ¯dt+1 + log(1 + exp(pdt)) − pdt (A.7)
+Taking differences between the identities of pdt and pdt we get
+rt+1 − ¯rt+1 = ( ∆dt+1 − ∆ ¯dt+1) +
+h
+log(1 + exp(pdt+1)) − log(1 + exp(pdt))
+i
+− (pdt − pdt) (A.8)
+A first-order approximation of log (1 + exp(pdt+1)) around log(1 + exp(pdt)) yields (this is the usual
+A.43
+--- PAGE 45 ---
+“Campbell-Shiller trick”)
+log(1 + exp(pdt)) ≈ log
+
+1 + exp(pdt)
+
++ ρt
+
+pdt+1 − pdt
+
+. (A.9)
+where the first derivative ρt = exp(pdt)
+1+exp(pdt). Re-arranging, we get
+pdt − pdt = ( ∆dt+1 − ∆ ¯dt+1) − (rt+1 − ¯rt+1) + ρt
+
+pdt+1 − pdt
+
+(A.10)
+Since pdt+1 − pdt =
+
+pdt+1 − pdt+1
+
++
+
+pdt+1 − pdt
+
+, we can express this as (but this over here.)
+pdt − pdt = ( ∆dt+1 − ∆ ¯dt+1) − (rt+1 − ¯rt+1) + ρt
+
+pdt+1 − pdt+1
+
++ ρt
+
+pdt+1 − pdt
+
+(A.11)
+Iterating forward on pdt+1 − pdt+1 gives
+pdt − pdt =
+∞
+∑
+j=0
+(
+j
+∏
+i=1
+ρt+i)(∆dt+1+j − ∆ ¯dt+1+j) −
+∞
+∑
+j=0
+(
+j
+∏
+i=1
+ρt+i)(rt+1+j − ¯rt+1+j) (A.12)
++
+∞
+∑
+j=0
+(
+j
+∏
+i=1
+ρt+i)
+
+pdt+1+j − pdt+j
+
++ lim
+h→∞
+(
+h
+∏
+i=1
+ρt+i)
+
+pdt+h − pdt+h
+
+(A.13)
+Taking expectations at time t yields
+pdt − pdt =Et
+"
+∞
+∑
+j=0
+(
+j
+∏
+i=1
+ρt+i)(∆dt+1+j − ∆ ¯dt+1+j)
+#
+− Et
+"
+∞
+∑
+j=0
+(
+j
+∏
+i=1
+ρt+i)(rt+1+j − ¯rt+1+j)
+#
+(A.14)
++ Et
+"
+∞
+∑
+j=0
+(
+j
+∏
+i=1
+ρt+i)
+
+pdt+1+j − pdt+j
+#
++ Et
+"
+lim
+h→∞
+(
+h
+∏
+i=1
+ρt+i)
+
+pdt+h − pdt+h
+#
+(A.15)
+imposing a no-bubble condition Et
+h
+limh→∞(∏h
+i=1 ρt+i)
+
+pdt+h − pdt+h
+i
+= 0 and separating the expec-
+tations
+pdt − pdt =
+∞
+∑
+j=0
+Et
+" j
+∏
+i=1
+ρt+i
+#
+· Et
+
+∆dt+1+j − ∆ ¯dt+1+j
+
+−
+∞
+∑
+j=0
+Et
+" j
+∏
+i=1
+ρt+i
+#
+Et
+
+rt+1+j − ¯rt+1+j
+
+(A.16)
++
+∞
+∑
+j=0
+Et
+" j
+∏
+i=1
+ρt+i
+#
+Et
+h
+pdt+1+j − pdt+j
+i
+(A.17)
+The first summation term is determined by the expectation of future deviation of cash flow growth
+from trend growth, i.e., the sum of future cash flow cycles. The second summation term is the expected
+deviation of returns from their mean values. The third term considers the drift in the steady-state ofpdt.
+This third term is positive since the functionpd(g) = g − log
+ 
+exp( ¯µ ) − exp(g)
+
+is convex in the random
+walk gt. We make two approximating assumptions to keep the present-value formula tractable.
+First, and following (Lettau and Van Nieuwerburgh, 2008), we make the assumption of a constant
+A.44
+--- PAGE 46 ---
+ρ = 0.99, such that Et
+h
+∏
+j
+i=1 ρt+i
+i
+= ρj . This is likely a good approximation since ρt+j is generally
+around 0.99, but is expected to slow drift upward towards to 1 for large j. However, since future devi-
+ations in cash flows and returns from their trend values are 0 for large j, discounting them by a factor
+closer to one has a negligible overall effect.
+Second, we assume that Et
+h
+pdt+1+j − pdt+j
+i
+is well-approximated by a second-order Taylor expan-
+sion. This avoids assuming that pdt+j follows a Martingale which is incorrect (Lettau and Van Nieuwer-
+burgh, 2008). To derive the second-order Taylor expansion, let
+∆gt+1+j = gt+1+j − gt+j. (A.18)
+A second–order Taylor expansion of pd(gt+j + ∆gt+1+j) around gt+j gives
+pd(gt+j + ∆g) − pd(gt+j) ≈ pd
+′
+(gt+j) ∆g + 1
+2 pd
+′′
+(gt+j)(∆g)2. (A.19)
+Taking conditional expectation at time t + j,
+Et+j
+h
+pdt+1+j − pdt+j
+i
+≈ pd
+′
+(gt+j)Et+j[∆gt+1+j] + 1
+2 pd
+′′
+(gt+j)Vart+j(∆gt+1+j). (A.20)
+Since gt follows a random walk with martingale increments,
+Et+j[∆gt+1+j] = 0, (A.21)
+so the first term drops out and
+Et+j
+h
+pdt+1+j − pdt+j
+i
+≈ 1
+2 pd
+′′
+(gt+j)Vart+j(∆gt+1+j). (A.22)
+The second derivative is
+pd
+′′
+(g) = exp( ¯µ + g)
+(exp( ¯µ ) − exp(g))2 . (A.23)
+Since ρj =
+exp(pdj)
+1+exp(pdj) and therefore
+exp(pdj) = exp(gt+j)
+exp( ¯µ ) − exp(gt+j). (A.24)
+it follows that
+ρt+j =
+exp(gt+j)
+exp( ¯µ ) − exp(gt+j)
+1 + exp(gt+j)
+exp( ¯µ ) − exp(gt+j)
+= exp(gt+j)
+exp( ¯µ ) . (A.25)
+A.45
+--- PAGE 47 ---
+Equivalently,
+exp(gt+j) = ρ exp( ¯µ ), (A.26)
+exp( ¯µ ) − exp(gt+j) = exp( ¯µ )(1 − ρ). (A.27)
+This means we can write
+pd
+′′
+(gt+j) = exp( ¯µ + gt+j)
+ 
+exp( ¯µ ) − exp(gt+j)
+2 (A.28)
+= exp( ¯µ ) exp(gt+j)
+exp( ¯µ )2(1 − ρ)2 (A.29)
+= ρt+j
+(1 − ρt+j)2 . (A.30)
+Plugging this in for the second derivative and taking expectations at time t, we get
+Et
+h
+pdt+1+j − pdt+j
+i
+≈ Et
+1
+2
+ρt+j
+(1 − ρt+j)2 Vart+j(∆gt+1+j)
+
+. (A.31)
+Under the approximation that ρt+j ≈ ρ
+Et
+h
+pdt+1+j − pdt+j
+i
+≈ 1
+2
+ρ
+(1 − ρ)2 σ2
+g. (A.32)
+Thus, using these two assumptions we obtain
+pdt = δ + pd(gt) + Mt + Ct (A.33)
+where
+• δ = 1
+2
+ρ
+(1−ρ)2 σ2
+g
+• pd(gt) = gt − log(exp( ¯µ ) − exp(gt))
+• Mt = − 1
+1−ρρµ
+(µ t − ¯µ )
+• Ct = − 1−ρc
+1−ρ ρc
+ct + θc (1−ρ)
+1−ρ ρc
+εc,t.
+Derivation of Ct. From the cash-flow specification, one-period log dividend growth satisfies
+∆dt+j = gt+j−1 +
+ 
+ct+j − ct+j−1
+
+,
+so that
+∆dt+j − gt =
+ 
+gt+j−1 − gt
+
+| {z }
+trend drift
++
+ 
+ct+j − ct+j−1
+
+| {z }
+cycle change
+. (A.34)
+A.46
+--- PAGE 48 ---
+Since gt is a random walk, Et[gt+j−1] = gt for all j ≥ 1, so the trend-drift term vanishes in expectation:
+Et
+
+gt+j−1 − gt
+
+= 0 ∀ j ≥ 1.
+The cash-flow sum therefore reduces to the discounted sum of expected cycle changes:
+∞
+∑
+j=1
+ρ j−1 Et
+
+∆dt+j − gt
+
+=
+∞
+∑
+j=1
+ρ j−1 Et
+
+ct+j − ct+j−1
+
+. (A.35)
+We split this into two sums:
+∞
+∑
+j=1
+ρ j−1 Et
+
+ct+j − ct+j−1
+
+=
+∞
+∑
+j=1
+ρ j−1 Et[ct+j]
+| {z }
+≡ S1
+−
+∞
+∑
+j=1
+ρ j−1 Et[ct+j−1]
+| {z }
+≡ S2
+. (A.36)
+Forecasting the cycle. Since the cycle ct follows an ARMA(1,1),
+ct+1 = ρc ct + θc εc,t + εc,t+1,
+the h-step-ahead conditional expectation for any h ≥ 1 is
+Et[ct+h] = ρ h
+c ct + ρ h−1
+c θc εc,t. (A.37)
+This follows by iterating the ARMA recursion forward and noting that all future innovations εc,t+s (s ≥
+1) have zero conditional mean.
+Evaluating S1. Substituting (A.37) and letting φ ≡ ρρc,
+S1 =
+∞
+∑
+j=1
+ρ j−1
+h
+ρ j
+c ct + ρ j−1
+c θc εc,t
+i
+= ρc ct
+∞
+∑
+j=1
+φ j−1 + θc εc,t
+∞
+∑
+j=1
+φ j−1
+= ρc
+1 − φ ct + θc
+1 − φ εc,t. (A.38)
+Evaluating S 2. Separate the j = 1 term (for which ct+j−1 = ct is known) from the remaining terms
+(j ≥ 2):
+S2 = ct +
+∞
+∑
+j=2
+ρ j−1 Et[ct+j−1]
+= ct +
+∞
+∑
+j=2
+ρ j−1
+h
+ρ j−1
+c ct + ρ j−2
+c θc εc,t
+i
+. (A.39)
+A.47
+--- PAGE 49 ---
+The two geometric series are
+∞
+∑
+j=2
+ρ j−1ρ j−1
+c =
+∞
+∑
+j=2
+φ j−1 = φ
+1 − φ,
+and ∞
+∑
+j=2
+ρ j−1ρ j−2
+c = 1
+ρc
+∞
+∑
+j=2
+φ j−1 = 1
+ρc
+· φ
+1 − φ = ρ
+1 − φ.
+Substituting into (A.39):
+S2 = ct + φ
+1 − φ ct + ρ
+1 − φ θc εc,t
+= 1
+1 − φ ct + ρ θc
+1 − φ εc,t. (A.40)
+Combining. Subtracting (A.40) from (A.38):
+S1 − S2 = ρc − 1
+1 − φ ct + (1 − ρ) θc
+1 − φ εc,t
+= − 1 − ρc
+1 − ρρc
+ct + (1 − ρ) θc
+1 − ρρc
+εc,t. (A.41)
+The cash-flow cycle is therefore
+Ct ≡ − 1 − ρc
+1 − ρρc
+ct + (1 − ρ) θc
+1 − ρρc
+εc,t. (A.42)
+A.48
+--- PAGE 50 ---
+C.2 Variances
+Prices are given by
+pdt = δ + pd(gt) + Mt + Ct (A.43)
+where
+• pd(gt) = gt − log(exp( ¯µ ) − exp(gt))
+• Mt = − 1
+1−ρρµ
+(µ t − ¯µ )
+• Ct = − 1−ρc
+1−ρ ρc
+ct + θc (1−ρ)
+1−ρ ρc
+εc,t
+In the following, we derive the variance of all three terms.
+C.2.1 Variance of Cash-Flow Cycle Component
+The cash flow cycle follows an ARMA(1,1)
+ct = ρc ct−1 + θc εc,t−1 + εc,t, , εc,t ∼ N (0, σ2
+c ) (A.44)
+The cash-flow component of prices is defined as Ct
+Ct = ρc − 1
+1 − ρ ρc| {z }
+βc
+ct + θc (1 − ρ)
+1 − ρ ρc| {z }
+βε
+εc,t. (A.45)
+To compute Var(Ct), we expand the variance of this linear combination:
+Var(Ct) = β2
+c Var(ct) + β2
+ε Var(εc,t) + 2 βc βε Cov(ct, εc,t). (A.46)
+Given the ARMA(1,1) structure of ct, the relevant moments are:
+• Variance of the shock: Var (εc,t) = σ2
+c .
+• Covariance: Cov (ct, εc,t) = σ2
+c .
+• Unconditional variance of the cycle:
+Var(ct) = σ2
+c
+1 + θ2
+c + 2 ρc θc
+1 − ρ2c
+
+. (A.47)
+Substituting:
+Var(Ct) = σ2
+c
+
+β2
+c
+1 + θ2
+c + 2 ρc θc
+1 − ρ2c
+
++ β2
+ε + 2 βc βε
+
+. (A.48)
+A.49
+--- PAGE 51 ---
+C.2.2 Derivation of Var(pd( ¯gt))
+Process for the trend growth rate:
+gt = gt−1 + εg,t, εg,t ∼ N (0, σg) (A.49)
+We want to know the variance of pd(gt) = gt − log(exp( ¯µ ) − exp(gt)).
+Step 1: We approximate the variance of pd(gt) using a second-order Taylor expansion around ¯g.
+Step 1a: Second-order Taylor expansion.
+pd(gt) = pd( ¯g) + pd
+′
+( ¯g) (gt − ¯g) + 1
+2 pd
+′′
+( ¯g) (gt − ¯g)2 + o
+ 
+(gt − ¯g)2
+. (A.50)
+Step 1b: Compute the mean.
+Using E[gt − ¯g] = 0 and E[(gt − ¯g)2] = σ2
+t , we obtain
+E
+
+pd(gt)
+
+= pd( ¯g) + 1
+2 pd
+′′
+( ¯g) σ2
+t + O(σ4
+t ). (A.51)
+Step 1c: Compute the second moment.
+Squaring the Taylor expansion and keeping terms up to order σ4
+t , and using E[(gt − ¯g)3] = 0 and
+E[(gt − ¯g)4] = 3σ4
+t , gives
+E
+
+pd(gt)2
+=
+ 
+pd( ¯g)
+2
++
+ 
+pd
+′
+( ¯g)
+2
+σ2
+t + pd( ¯g) pd
+′′
+( ¯g) σ2
+t + 3
+4
+ 
+pd
+′′
+( ¯g)
+2
+σ4
+t + o(σ4
+t ). (A.52)
+Step 1d: Square of the mean.
+From Step 1b,
+ 
+E[pd(gt)]
+2
+=
+ 
+pd( ¯g)
+2
++ pd( ¯g) pd
+′′
+( ¯g) σ2
+t + 1
+4
+ 
+pd
+′′
+( ¯g)
+2
+σ4
+t + o(σ4
+t ). (A.53)
+Step 1e: Variance.
+Subtracting the squared mean from the second moment yields
+Var
+ 
+pd(gt)
+
+= E
+
+pd(gt)2
+−
+ 
+E[pd(gt)]
+2
+(A.54)
+≈
+ 
+pd
+′
+( ¯g)
+2
+σ2
+t + 1
+2
+ 
+pd
+′′
+( ¯g)
+2
+σ4
+t + o(σ4
+t ). (A.55)
+Thus, relative to the first-order delta approximation
+ 
+pd
+′
+( ¯g)
+2
+σ2
+t , the second-order Taylor expansion
+adds the positive curvature term 1
+2
+ 
+pd
+′′
+( ¯g)
+2
+σ4
+t .
+A.50
+--- PAGE 52 ---
+Step 2: Below we substitute the derivatives of
+pd(g) = g − log
+ 
+exp( ¯µ ) − exp(g)
+
+into the second-order variance approximation.
+Step 2a: First derivative:
+pd
+′
+(g) = 1 − d
+dg log
+ 
+exp( ¯µ ) − exp(g)
+
+(A.56)
+= 1 − − exp(g)
+exp( ¯µ ) − exp(g) (A.57)
+= exp( ¯µ )
+exp( ¯µ ) − exp(g). (A.58)
+Evaluating at g = ¯g:
+pd
+′
+( ¯g) = exp( ¯µ )
+exp( ¯µ ) − exp( ¯g). (A.59)
+Step 2b: Second derivative:
+pd
+′′
+(g) = d
+dg
+ exp( ¯µ )
+exp( ¯µ ) − exp(g)
+
+(A.60)
+= exp( ¯µ ) exp(g)
+ 
+exp( ¯µ ) − exp(g)
+2 . (A.61)
+Evaluating at g = ¯g:
+pd
+′′
+( ¯g) = exp( ¯µ + ¯g)
+ 
+exp( ¯µ ) − exp( ¯g)
+2 . (A.62)
+Step 3: Rewrite everything in terms of ρ = exp(pd)
+1+exp(pd) where pd = ¯g − log
+ 
+exp( ¯µ ) − exp( ¯g)
+
+.
+Step 3a: Rewrite exp(pd).
+pd = ¯g − log
+ 
+exp( ¯µ ) − exp( ¯g)
+
+(A.63)
+= log
+ exp( ¯g)
+exp( ¯µ ) − exp( ¯g)
+
+, (A.64)
+which implies
+exp(pd) = exp( ¯g)
+exp( ¯µ ) − exp( ¯g). (A.65)
+A.51
+--- PAGE 53 ---
+Step 3b: Express ρ in terms of ¯g and ¯µ .
+ρ =
+exp( ¯g)
+exp( ¯µ ) − exp( ¯g)
+1 + exp( ¯g)
+exp( ¯µ ) − exp( ¯g)
+(A.66)
+= exp( ¯g)
+exp( ¯µ ). (A.67)
+Equivalently,
+exp( ¯g) = ρ exp( ¯µ ), (A.68)
+exp( ¯µ ) − exp( ¯g) = exp( ¯µ )(1 − ρ). (A.69)
+Step 3c: First derivative in terms of ρ.
+pd
+′
+( ¯g) = exp( ¯µ )
+exp( ¯µ ) − exp( ¯g) (A.70)
+= exp( ¯µ )
+exp( ¯µ )(1 − ρ) (A.71)
+= 1
+1 − ρ. (A.72)
+Step 3d: Second derivative in terms of ρ.
+pd
+′′
+( ¯g) = exp( ¯µ + ¯g)
+ 
+exp( ¯µ ) − exp( ¯g)
+2 (A.73)
+= exp( ¯µ ) exp( ¯g)
+exp( ¯µ )2(1 − ρ)2 (A.74)
+= ρ
+(1 − ρ)2 . (A.75)
+Recall
+Var
+ 
+pd(gt)
+
+≈
+ 
+pd
+′
+( ¯g)
+2
+σ2
+t + 1
+2
+ 
+pd
+′′
+( ¯g)
+2
+σ4
+t . (A.76)
+Substituting the expressions above gives
+Var
+ 
+pd(gt)
+
+≈
+σ2
+g,t
+(1 − ρ)2 + 1
+2
+ρ2
+(1 − ρ)4 σ4
+g,t + o(σ4
+t ). (A.77)
+A.52
+--- PAGE 54 ---
+For the random walk gt, the variance is σ2
+g,t = t · σ2
+g, and therefore grows linearly with sample size t.
+C.2.3 Variance of Expected-Return Component
+Expected returns follow an AR(1) around a constant steady state:
+µ t+1 = ¯µ + ρµ (µ t − ¯µ ) + εµ ,t+1, , εµ ,t ∼ N (0, σ2
+µ ) (A.78)
+We use the definition of Mt = − 1
+1−ρρµ
+(µ t − ¯µ ) which reflects the expected-return signal contained
+in stock prices. It is the expectation for the entire stream of future returns. The variance of the expected-
+return component is
+Var(Mt) = 1
+ 
+1 − ρ ρµ
+2
+σ2
+µ
+1 − ρ2µ
+. (A.79)
+A.53
+--- PAGE 55 ---
+D Model Estimation
+D.1 Extended Kalman Filter
+Model Specification We collect the full structural model here for reference. Log dividends, dt, are
+decomposed into a non-stationary trend, τt, and a stationary cycle, ct. Expected returns, µ t, follow an
+AR(1) process around a constant steady-state level ¯µ :
+dt = τt + ct,
+τt = τt−1 + gt−1,
+gt = gt−1 + εg,t, , εg,t ∼ N (0, σ2
+g )
+ct = ρc ct−1 + θc εc,t−1 + εc,t, , εc,t ∼ N (0, σ2
+c )
+µ t = ¯µ + ρµ (µ t−1 − ¯µ ) + εµ ,t, , εµ ,t ∼ N (0, σ2
+µ )
+(A.80)
+All shocks are mutually uncorrelated. The trend level τt evolves deterministically given the growth rate
+gt, which is itself a random walk; gt is therefore the sole source of trend non-stationarity, yielding a
+smooth (integrated random walk) trend. The cycle ct follows a parsimonious ARMA(1,1) process.
+State-Space System The state vector collects all unobserved quantities:
+st = ( τt, gt, ct, εc,t, µ t, 1 )⊤. (A.81)
+The transition equation st+1 = A st + C ϵt+1 is governed by:
+A =
+
+
+1 1 0 0 0 0
+0 1 0 0 0 0
+0 0 ρc θc 0 0
+0 0 0 0 0 0
+0 0 0 0 ρµ (1 − ρµ ) ¯µ
+0 0 0 0 0 1
+
+
+, C =
+
+
+0 0 0
+σg 0 0
+0 σc 0
+0 σc 0
+0 0 σµ
+0 0 0
+
+
+, (A.82)
+where C is a 6 × 3 shock-loading matrix and the state innovations ϵ⊤
+t+1 = ( ϵg,t+1, ϵc,t+1, ϵµ ,t+1) ∼
+N (0, I3) are mutually independent.
+Nonlinear Measurement Equation The measurement vector stacks dividends and the valuation ratio:
+xt = (dt, pdt)⊤. (A.83)
+The valuation ratio is pinned down by the present-value identity:
+pdt = pdt + δ − 1 − ρc
+1 − ρρc
+ct + 1 − ρ
+1 − ρρc
+θc εc,t − 1
+1 − ρρµ
+(µ t − ¯µ ). (A.84)
+where pdt = gt − log
+ 
+exp( ¯µ ) − exp(gt)
+
+denote the steady-state log price–dividend ratio and δ =
+ρ
+2(1−ρ)σ2g
+is a Jensen’s inequality term. Because it is is a nonlinear function of gt, the valuation-ratio
+A.54
+--- PAGE 56 ---
+equation is nonlinear in the state vector st. A standard Kalman filter—which requires a linear map-
+ping from states to observables—cannot be applied directly. We therefore estimate the model using an
+Extended Kalman Filter (EKF), which replaces the nonlinear measurement function with a first-order
+Taylor approximation, re-evaluated at each time step.
+To implement the EKF within a linear state-space framework ( xt = Gt st), we take the first-order
+Taylor expansion of pdt around the filter’s prior estimate of trend growth, ˆgt|t−1:
+pdt ≈ cpdt + λt (gt − ˆgt|t−1), (A.85)
+where the evaluated steady-state valuation ratio and its Jacobian are:
+cpdt ≡ ˆgt|t−1 − log
+ 
+exp( ¯µ ) − exp( ˆgt|t−1)
+
+, (A.86)
+λt ≡ ∂pdt
+∂gt
+
+gt= ˆgt|t−1
+= 1 +
+exp( ˆgt|t−1)
+exp( ¯µ ) − exp( ˆgt|t−1). (A.87)
+The derivative λt captures the local sensitivity of the steady-state valuation ratio to trend growth. It
+equals unity when gt is far below ¯µ and diverges as gt → ¯µ , reflecting the convexity of the Gordon-
+growth present-value function.
+Substituting the linearized pdt into (A.84) and rearranging to isolate the state vector st:
+pdt ≈ δ + λt gt − 1 − ρc
+1 − ρρc
+ct + 1 − ρ
+1 − ρρc
+θc εc,t − 1
+1 − ρρµ
+µ t
++ ¯µ
+1 − ρρµ
++cpdt − λt ˆgt|t−1
+| {z }
+κt
+. (A.88)
+Thus, we have xt = Gt st, where
+Gt =
+
+
+1 0 1 0 0 0
+0 λt − 1 − ρc
+1 − ρρc
+1 − ρ
+1 − ρρc
+θc − 1
+1 − ρµ ρ κt
+
+ , (A.89)
+with
+λt = 1 +
+exp( ˆgt|t−1)
+exp( ¯µ ) − exp( ˆgt|t−1), (A.90)
+κt = δ + ¯µ
+1 − ρρµ
++ ˆgt|t−1 − log
+ 
+exp( ¯µ ) − exp( ˆgt|t−1)
+
+− λt ˆgt|t−1. (A.91)
+At each step of the filter, Gt is re-evaluated at the current prior estimate ˆgt|t−1, so that the linearization
+tracks the evolving state of the economy. The Jacobian term λt in (A.87) is crucial for correctly identi-
+fying the model. If it were instead fixed at some constant value, the filter would misattribute valuation
+surprises. In periods when gt is close to ¯µ , the true sensitivity of valuations to growth news is much
+A.55
+--- PAGE 57 ---
+larger than average, and a fixed linearization would systematically underweight growth-rate revisions.
+The EKF addresses this by re-linearizing at each time step, ensuring that the filter’s updating weights
+correctly reflect the local curvature of the present-value function. In practice, because the estimated
+volatility of trend growth σg is small, the nonlinearity is mild and the first-order Taylor approximation
+provides an accurate representation of the measurement equation.
+D.2 Estimation Details
+To estimate the parameters Θ = ( ρc, θc, σg, σc, ρµ , σµ , ¯µ ), we employ Maximum Likelihood Estimation
+(MLE) using the Extended Kalman Filter. Because the likelihood surface is generally non-convex, we
+utilize a basinhopping algorithm combined with L-BFGS-B as the local optimizer to ensure robust con-
+vergence.
+We calibrate starting values for the optimizer using pre-sample moments from Golez and Koudijs
+(2018), pooling their Netherlands and UK (1700–1812) and UK (1813–1870) subsamples. Broadly, we set
+the persistence of expected returns to match the AR(1) of the dividend-to-price ratio, the persistence of
+the dividend cycle level to match one plus the AR(1) of dividend growth, and the volatility of expected-
+return innovations to one-quarter of realized return volatility. The quarterly mean expected return ¯µ
+is initialized to the pre-sample average quarterly return. The volatility of trend growth is set to 10
+basis points per quarter, reflecting a slowly evolving trend. The Campbell–Shiller present-value identity
+requires dividends to be reinvested to the end of the measurement period rather than simply summed,
+or reinvested at the risk-free rate (Cochrane, 2011). We approximate this by compounding quarterly
+dividends at a fixed annual rate of 8%.
+We initialize the state vector ˆs0|0 = ( τ0, g0, c0, εc,0, µ 0, 1 )⊤ by anchoring the trend τ0 to the first
+observed log-dividend value and the initial trend growth rate g0 to the pre-sample average quarterly
+dividend growth rate from Golez and Koudijs (2018). The initial expected return µ 0 is set to the pre-
+sample mean ¯µ , and the remaining cyclical components are set to zero.
+To determine the initial state covariance matrix P0|0, we assume the system is in its steady state
+at the beginning of the sample. We therefore set P0|0 equal to the steady-state variance of the state
+vector implied by the model parameters. Calculating this variance requires fixing the measurement
+matrix Gt. However, Gt is time-varying as it depends on the steady-state valuation ratio pdt, which is
+a nonlinear function of the non-stationary trend growth gt. To address this dependency, we evaluate
+the measurement matrix at a constant reference point, calculating a constant matrix Gref where g = g0
+and µ 0 = ¯µ . Using Gref, we solve for the steady-state covariance by iterating the discrete-time Riccati
+equation, given the transition matrix A and state noise covariance Q = CC⊤. The resulting P0|0 is
+computed once from the initial parameter values and held fixed throughout the MLE optimization.
+D.3 Computation of Standard Errors
+We compute standard errors for the parameter estimates in Table 3 using a parametric moving-block
+bootstrap that preserves the temporal dependence structure of the structural shocks. The procedure
+consists of three steps: recovering the structural innovations from the estimated model, resampling
+them in blocks to generate synthetic data, and re-estimating the model on each synthetic sample.
+A.56
+--- PAGE 58 ---
+Step 1: Recover structural shocks. Using the maximum likelihood estimates ˆΘ = ( ˆρc, ˆθc, ˆσg, ˆσc, ˆρµ , ˆσµ , ˆ¯µ ),
+we run the Rauch–Tung–Striebel (RTS) smoother to obtain the smoothed state sequence{st|T}T
+t=1, where
+st = ( τt, gt, ct, εc,t, µ t, 1)⊤. From the smoothed states we back out the standardized structural innovations
+ˆut = ( ˆϵg,t, ˆϵc,t, ˆϵµ ,t)⊤ for t = 2, . . . ,T by inverting the state equations:
+ˆϵg,t =
+gt|T − gt−1|T
+ˆσg
+, ˆϵc,t =
+εc,t|T
+ˆσc
+, ˆϵµ ,t =
+µ t|T − ˆρµ µ t−1|T − (1 − ˆρµ ) ˆ¯µ
+ˆσµ
+.
+Step 2: Moving-block bootstrap and simulation. For each bootstrap replication b = 1, . . . ,B, we
+resample the trivariate shock sequence { ˆut} using a circular moving-block bootstrap with block length
+L. Specifically, we draw random starting indices and concatenate consecutive blocks of length L from
+the (circularly wrapped) shock series until the resampled sequence reaches the required length. This
+preserves the joint cross-sectional and short-range temporal dependence among the three shocks while
+allowing their long-run distribution to be explored.
+Given the resampled shocks {u∗(b)
+t }, we simulate a synthetic dataset {d(b)
+t , pd(b)
+t } by iterating the
+state-space system forward using the estimated transition equation st+1 = A( ˆΘ) st + C( ˆΘ) u∗(b)
+t+1 and the
+(linearized) measurement equation, with the same initial conditions used in the original estimation.
+Step 3: Re-estimation. On each synthetic sample {d(b)
+t , pd(b)
+t }T
+t=1, we re-estimate the full parameter
+vector ˆΘ(b) by maximum likelihood, using the same Extended Kalman Filter procedure and optimizer
+as for the original data. The bootstrap standard error for each parameter θj is the sample standard
+deviation across the B successful replications:
+bse( ˆθj) =
+"
+1
+B − 1
+B
+∑
+b=1
+
+ˆθ(b)
+j − ¯θj
+2
+#1/2
+, ¯θj = 1
+B
+B
+∑
+b=1
+ˆθ(b)
+j .
+In practice, we set B = 1000 and use a block length of L = 20 quarters (5 years), which is long
+enough to capture the persistence of the cyclical component ( ρ4
+c ≈ 0.89 at the annual frequency) while
+still providing sufficient resampling variation. The resulting standard errors are reported in parentheses
+in Table 2.
+A.57
+--- PAGE 59 ---
+D.4 Structural Break Test for Expected Return Estimate cMt
+Table A.2: Structural Break Test for Expected Return EstimatecMt
+Expected Returns
+(1)
+SupF(0,1) 3.497
+SupF(0,2) 5.925
+SupF(1,2) 2.141
+Note: This table reports tests for structural breaks in the inifinite-horizon expected returns estimated from the Extended
+Kalman Filter (see Section D.1 for full details). The break dates and test statistics are estimated using the Bai and Perron
+(1998) methodology. The first row reports the estimated break dates selected by the sequential procedure. The rows labeled
+SupF(0,1) and SupF(0,2) report the statistics for testing the null hypothesis of no structural breaks against the alternative of
+one and two breaks, respectively. The row labeled SupF(1,2) reports the sequential test statistic for the null hypothesis of
+one break against the alternative of two breaks. The tests allow for serial correlation and heteroskedasticity in the residuals
+(using quadratic spectral kernel pre-whitening), and the trimming parameter is set to 10% of the sample. Significance levels:
+*(p<0.10), **(p<0.05), ***(p<0.01).
+A.58
+--- PAGE 60 ---
+E Model Implications: AR(1) Persistence
+Price ratios are given by
+pdt = δ + pd(gt) + Mt + Ct (A.92)
+where
+• pd(gt) = gt − log(exp( ¯µ ) − exp(gt))
+• Mt = − 1
+1−ρρµ
+(µ t − ¯µ )
+• Ct = − 1−ρc
+1−ρ ρc
+ct + θc (1−ρ)
+1−ρ ρc
+εc,t
+Define the AR(1) coefficient of variable x as
+ϕx = Cov(xt, xt−1)
+Var(xt−1) = 1 + Cov(∆xt, xt−1)
+Var(xt−1) (A.93)
+Since everything is uncorrelated, the persistence of each component is a weighted average of the
+individual components:
+ϕpd = ϕpd · Var(pdt−1)
+Var(pdt−1) + ϕM · Var(Mt−1)
+Var(pdt−1) + ϕC · Var(Ct−1)
+Var(pdt−1) (A.94)
+To obtain the persistence of the pd ratio, ϕpd, we therefore need to compute the persistence of the
+individual components, ϕpd, ϕM, and ϕC. We do this in the following.
+E.1 Persistence of Mt
+Trivially ϕµ = ϕM = ρµ .
+Annual persistence. To go from the quarterly AR(1) to the annual AR(1) coefficient
+ϕx = Cov(xt, xt−4)
+Var(xt−4) = 1 + Cov(∆4xt, xt−4)
+Var(xt−4) (A.95)
+we use ϕANNUAL
+µ = ϕ4
+µ = ρ4
+µ .
+E.2 Persistence of Ct
+Recall
+Ct = − 1 − ρc
+1 − ρ ρc
+ct + θc (1 − ρ)
+1 − ρ ρc
+εc,t. (A.96)
+Define constants
+ac ≡ 1 − ρc
+1 − ρ ρc
+, bc ≡ θc (1 − ρ)
+1 − ρ ρc
+, (A.97)
+A.59
+--- PAGE 61 ---
+so that
+Ct = −ac ct + bc εc,t. (A.98)
+Quarterly persistence. The quarterly AR(1) coefficient of Ct is defined as
+ϕC ≡ Cov(Ct, Ct−1)
+Var(Ct−1) . (A.99)
+The cross-moments are
+Cov(ct−1, εc,t−1) = σ2
+c , Cov (ct, εc,t−1) = ρc Cov(ct−1, εc,t−1) + θc Var(εc,t−1) = ( ρc + θc)σ2
+c . (A.100)
+Using these moment restrictions (and Cov(εc,t, ct−1) = 0, Cov(εc,t, εc,t−1) = 0), the lag–1 covariance is
+Cov(Ct, Ct−1) = Cov(−ac ct + bc εc,t, −ac ct−1 + bc εc,t−1) (A.101)
+= a2
+c Cov(ct, ct−1) − acbc Cov(ct, εc,t−1) (A.102)
+= a2
+c γ1 − acbc (ρc + θc)σ2
+c , (A.103)
+where γ1 ≡ Cov(ct, ct−1). Similarly, the variance of Ct−1 is
+Var(Ct−1) = Var(−ac ct−1 + bc εc,t−1) (A.104)
+= a2
+c Var(ct−1) + b2
+c Var(εc,t−1) − 2acbc Cov(ct−1, εc,t−1) (A.105)
+= a2
+c γ0 + b2
+c σ2
+c − 2acbc σ2
+c , (A.106)
+where γ0 ≡ Var(ct) = Var(ct−1) by stationarity. Hence the quarterly persistence of Ct is
+ϕC = a2
+c γ1 − acbc(ρc + θc)σ2
+c
+a2c γ0 + b2c σ2c − 2acbc σ2c
+. (A.107)
+ARMA(1,1) moments for ct. Let γk ≡ Cov(ct, ct−k). As shown above,
+γ1 = ρc γ0 + θc σ2
+c , γ0 = 1 + θ2
+c + 2ρcθc
+1 − ρ2c
+σ2
+c . (A.108)
+Therefore,
+ϕc ≡ γ1
+γ0
+= ρc + θc
+1 − ρ2
+c
+1 + θ2c + 2ρcθc
+. (A.109)
+Annual persistence. Define the annual (four-quarter) persistence of Ct as
+ϕANNUAL
+C ≡ Cov(Ct, Ct−4)
+Var(Ct−4) . (A.110)
+A.60
+--- PAGE 62 ---
+Using Ct−4 = −acct−4 + bcεc,t−4 and orthogonality of εc,t to Ft−1, we obtain
+Cov(Ct, Ct−4) = Cov(−ac ct + bc εc,t, −ac ct−4 + bc εc,t−4) (A.111)
+= a2
+c Cov(ct, ct−4) − acbc Cov(ct, εc,t−4). (A.112)
+For an ARMA(1,1), γ4 = Cov(ct, ct−4) = ρ3
+c γ1 and
+Cov(ct, εc,t−4) = ρ3
+c Cov(ct−3, εc,t−4) = ρ3
+c (ρc + θc)σ2
+c , (A.113)
+so
+Cov(Ct, Ct−4) = ρ3
+c
+
+a2
+c γ1 − acbc(ρc + θc)σ2
+c
+
+. (A.114)
+Moreover, by stationarity,
+Var(Ct−4) = Var(Ct) = a2
+c γ0 + b2
+c σ2
+c − 2acbc σ2
+c . (A.115)
+Hence the annual persistence parameter is
+ϕANNUAL
+C =
+ρ3
+c
+
+a2
+c γ1 − acbc(ρc + θc)σ2
+c
+
+a2c γ0 + b2c σ2c − 2acbc σ2c
+= ρ3
+c ϕC. (A.116)
+Remark. In general, ϕANNUAL
+C ̸= ( ϕC )4 because Ct inherits ARMA(1,1) dynamics from ct, rather than
+following a pure AR(1).
+E.3 Persistence of pdt
+pdt = f (gt), gt = gt−1 + εg,t. (A.117)
+A first-order Taylor expansion of f (gt) = f (gt−1 + εg,t) around gt−1 yields
+pdt = f (gt−1 + εg,t) ≈ f (gt−1) + f ′(gt−1) εg,t. (A.118)
+Hence
+∆pdt = pdt − pdt−1 ≈ f ′(gt−1) εg,t. (A.119)
+A.61
+--- PAGE 63 ---
+Using iterated expectations and E[εg,t | F t−1] = 0,
+Cov(∆pdt, pdt−1) ≈ Cov
+ 
+f ′(gt−1) εg,t, pdt−1
+
+(A.120)
+= E
+h
+f ′(gt−1) εg,t pdt−1
+i
+− E
+
+f ′(gt−1) εg,t
+
+E[pdt−1] (A.121)
+= E
+h
+f ′(gt−1) pdt−1 E[εg,t | F t−1]
+i
+− E
+
+f ′(gt−1) E[εg,t | F t−1]
+
+E[pdt−1] (A.122)
+= 0. (A.123)
+Therefore
+ϕpd = 1 + Cov(∆pdt, pdt−1)
+Var(pdt−1) ≈ 1. (A.124)
+Doing a second-order Taylor expansion instead implies that∆pdt contains an additional curvature term
+proportional to pd
+′′
+(gt−1) ε2
+g,t. Since ε2
+g,t has positive conditional mean σ2
+g, this term generates a pos-
+itive conditional drift E[∆pdt | F t−1] ≈ 1
+2 σ2
+g pd
+′′
+(gt−1). Using ρt−1 = exp(gt−1)/ exp( ¯µ ), we have
+pd
+′′
+(gt−1) = ρt−1/(1 − ρt−1)2, which is increasing in gt−1 and therefore increasing in pdt−1. As a re-
+sult, higher pdt−1 predicts larger expected ∆pdt, implying Cov (∆pdt, pdt−1) > 0. Plugging this into
+ϕpd = 1 + Cov(∆pdt, pdt−1)/Var(pdt−1) yields ϕpd > 1 under the second-order approximation. How-
+ever, empirically the second-order term tends to be small and we therefore neglect it in our analytical
+computations.
+Annual persistence. Define the annual (four-quarter) persistence of pdt as the population projection
+coefficient of pdt onto pdt−4:
+ϕANNUAL
+pd ≡ Cov(pdt, pdt−4)
+Var(pdt−4) = 1 + Cov(pdt − pdt−4, pdt−4)
+Var(pdt−4)
+. (A.125)
+Iterating the first-order expansion forward four quarters yields
+pdt − pdt−4 ≈
+3
+∑
+j=0
+f ′(gt−1−j) εg,t−j. (A.126)
+Each innovation εg,t−j is orthogonal to Ft−4 (and hence orthogonal to pdt−4), implying
+Cov(pdt − pdt−4, pdt−4) ≈ 0. (A.127)
+Therefore,
+ϕANNUAL
+pd ≈ 1. (A.128)
+Thus, under the same first-order logic as at the quarterly horizon, annual persistence is also approx-
+imately one (rather than (ϕpd)4), reflecting that pdt is locally random-walk-like under the first-order
+approximation.
+A.62
+--- PAGE 64 ---
+F Cash Flow Predictability – Derivations
+F.1 Regression I with trend growth and cash-flow cycle
+We run a predictive regression of ∆dt,t+j ≡ ∑
+j
+k=1 ρ k−1 ∆dt+k on gt, ct and εc,t. In the following, we
+derives the model-implied regression coefficients.
+From the cash-flow specification, one-period log dividend growth satisfies
+∆dt+k = gt+k−1 +
+ 
+ct+k − ct+k−1
+
+, (A.129)
+where gt is a random walk ( gt+1 = gt + εg,t+1, εg,t ∼ N (0, σg)) and ct follows an ARMA(1,1) ( ct+1 =
+ρc ct + θc εc,t + εc,t+1, εc,t ∼ N (0, σc)).
+This implies
+∆dt,t+j =
+j
+∑
+k=1
+ρ k−1 gt+k−1
+| {z }
+trend component
++
+j
+∑
+k=1
+ρ k−1 
+ct+k − ct+k−1
+
+| {z }
+cycle component
+. (A.130)
+We evaluate the conditional expectation of each component in turn.
+Trend component. Since gt is a random walk, Et[gt+k−1] = gt for all k ≥ 1. Therefore:
+Et
+" j
+∑
+k=1
+ρ k−1 gt+k−1
+#
+= gt
+j
+∑
+k=1
+ρ k−1 = gt
+1 − ρ j
+1 − ρ . (A.131)
+Cycle component. We first simplify the weighted sum algebraically
+j
+∑
+k=1
+ρ k−1 
+ct+k − ct+k−1
+
+=
+j
+∑
+k=1
+ρ k−1 ct+k −
+j
+∑
+k=1
+ρ k−1 ct+k−1. (A.132)
+Re-index the second sum by setting ℓ = k − 1:
+j
+∑
+k=1
+ρ k−1 ct+k−1 =
+j−1
+∑
+ℓ=0
+ρ ℓ ct+ℓ = ct +
+j−1
+∑
+ℓ=1
+ρ ℓ ct+ℓ.
+Subtracting:
+j
+∑
+k=1
+ρ k−1 
+ct+k − ct+k−1
+
+=
+j−1
+∑
+k=1
+ρ k−1 ct+k + ρ j−1 ct+j − ct −
+j−1
+∑
+k=1
+ρ k ct+k
+= − ct +
+j−1
+∑
+k=1
+ 
+ρ k−1 − ρ k
+ct+k + ρ j−1 ct+j
+= − ct + (1 − ρ)
+j−1
+∑
+k=1
+ρ k−1 ct+k + ρ j−1 ct+j. (A.133)
+A.63
+--- PAGE 65 ---
+Conditional expectation of the cycle sum. Using the ARMA(1,1) forecast (A.37), namely Et[ct+h] =
+ρ h
+c ct + ρ h−1
+c θc εc,t for h ≥ 1, and letting φ ≡ ρρc, we evaluate the three terms in (A.133).
+Interior sum.
+(1 − ρ)
+j−1
+∑
+k=1
+ρ k−1 Et[ct+k] = ( 1 − ρ)
+j−1
+∑
+k=1
+ρ k−1
+h
+ρ k
+c ct + ρ k−1
+c θc εc,t
+i
+= (1 − ρ) ρc ct
+j−1
+∑
+k=1
+φ k−1 + ( 1 − ρ) θc εc,t
+j−1
+∑
+k=1
+φ k−1
+= (1 − ρ) ρc
+1 − φ j−1
+1 − φ ct + ( 1 − ρ) 1 − φ j−1
+1 − φ θc εc,t. (A.134)
+Terminal term.
+ρ j−1 Et[ct+j] = ρ j−1 ρ j
+c ct + ρ j−1 ρ j−1
+c θc εc,t. (A.135)
+Assembling. Combining (A.134) and (A.135) with the −ct term from (A.133):
+Et
+" j
+∑
+k=1
+ρ k−1 
+ct+k − ct+k−1
+
+#
+=
+
+−1 + (1 − ρ) ρc
+1 − φ j−1
+1 − φ + ρ j−1ρ j
+c
+
+| {z }
+≡ Aρ
+j
+ct
++
+
+(1 − ρ) 1 − φ j−1
+1 − φ + ρ j−1ρ j−1
+c
+
+| {z }
+≡ Bρ
+j
+θc εc,t. (A.136)
+Adding the trend component (A.131) and the cycle component (A.136):
+Et
+
+∆dt,t+j
+
+= 1 − ρ j
+1 − ρ gt + Aρ
+j ct + Bρ
+j θc εc,t, (A.137)
+where φ ≡ ρρc and
+Aρ
+j = −1 + (1 − ρ) ρc
+1 − φ j−1
+1 − φ + ρ j−1ρ j
+c, Bρ
+j = (1 − ρ) 1 − φ j−1
+1 − φ + ρ j−1ρ j−1
+c . (A.138)
+F.2 Regression II with pd ratio
+We run a predictive regression of ∆dt,t+j ≡ ∑
+j
+k=1 ρ k−1 ∆dt+k on pdt. In the following, we derives the
+model-implied regression coefficient
+Cov(∆dt,t+j, pdt)
+Var(pdt) .
+Step 1: Decompose the numerator. From equation (9), the price–dividend ratio decomposes as
+pdt = δ + pd(gt) + Mt + Ct,
+A.64
+--- PAGE 66 ---
+where pd(gt), Mt, and Ct are mutually uncorrelated (since they are driven by independent shocks εg,t,
+εµ ,t, and εc,t, respectively). Therefore
+Cov(∆dt,t+j, pdt) = Cov
+ 
+∆dt,t+j, pd(gt)
+
++ Cov
+ 
+∆dt,t+j, Mt
+
++ Cov
+ 
+∆dt,t+j, Ct
+
+. (A.139)
+Since dividend growth is driven entirely by cash-flow shocks ( εg,t and εc,t), which are independent of
+the expected-return shock εµ ,t, we have
+Cov
+ 
+∆dt,t+j, Mt
+
+= 0. (A.140)
+The numerator thus reduces to two terms:
+Cov(∆dt,t+j, pdt) = Cov
+ 
+∆dt,t+j, pd(gt)
+
++ Cov
+ 
+∆dt,t+j, Ct
+
+. (A.141)
+Step 2: Trend-growth contribution. The conditional expectation in (A.137) shows that the loading of
+Et[∆dt,t+j] on gt is 1−ρj
+1−ρ . Since the only source of covariance between ∆dt,t+j and pd(gt) runs through gt,
+we can write
+Cov
+ 
+∆dt,t+j, pd(gt)
+
+= 1 − ρj
+1 − ρ Cov
+ 
+gt, pd(gt)
+
+. (A.142)
+Linearizing pd(gt) around a reference value ¯g as in equation (15) of the cash-flow predictability ap-
+pendix,
+pd(gt) ≈ const + λ gt, λ ≡ pd
+′
+( ¯g) = 1
+1 − ρ,
+gives Cov(gt, pd(gt)) ≈ λ Var(gt), and therefore
+Cov
+ 
+∆dt,t+j, pd(gt)
+
+≈ 1 − ρj
+1 − ρ · 1
+1 − ρ Var(gt) = ( 1 − ρj) Var
+ 
+pd(gt)
+
+, (A.143)
+where the last equality uses Var (pd(gt)) ≈ λ2 Var(gt) = Var(gt)/(1 − ρ)2. Dividing by Var (pd(gt))
+confirms the component slope:
+bg,j ≡ Cov
+ 
+∆dt,t+j, pd(gt)
+
+Var
+ 
+pd(gt)
+ = 1 − ρj. (A.144)
+Step 3: Cash-flow cycle contribution. From (A.137), the cycle-driven part of Et[∆dt,t+j] is Aρ
+j ct +
+Bρ
+j θc εc,t. Recall from equation (8) that the cash-flow cycle in prices is Ct = βc ct + βε εc,t, where
+βc ≡ − 1 − ρc
+1 − ρρc
+, βε ≡ (1 − ρ) θc
+1 − ρρc
+.
+A.65
+--- PAGE 67 ---
+Since the cycle states (ct, εc,t) are orthogonal to gt and µ t, the covariance is
+Cov
+ 
+∆dt,t+j, Ct
+
+= Cov
+ 
+Aρ
+j ct + Bρ
+j θc εc,t, βc ct + βε εc,t
+
+= Aρ
+j βc Var(ct) + Bρ
+j θc βε Var(εc,t) +
+ 
+Aρ
+j βε + Bρ
+j θc βc
+
+Cov(ct, εc,t). (A.145)
+Using the ARMA(1,1) moments Var(ct) = σ2
+c vc, Var(εc,t) = σ2
+c , and Cov(ct, εc,t) = σ2
+c , where
+vc ≡ 1 + θ2
+c + 2ρcθc
+1 − ρ2c
+,
+this simplifies to
+Cov
+ 
+∆dt,t+j, Ct
+
+= σ2
+c
+h
+Aρ
+j
+ 
+βc vc + βε
+
++ Bρ
+j θc
+ 
+βc + βε
+i
+. (A.146)
+The variance of Ct is (cf. Appendix C.2.1):
+Var(Ct) = σ2
+c
+h
+β2
+c vc + β2
+ε + 2 βc βε
+i
+. (A.147)
+Define the cycle-only predictive coefficient
+ac,j ≡ Cov
+ 
+∆dt,t+j, Ct
+
+Var(Ct) =
+Aρ
+j
+ 
+βc vc + βε
+
++ Bρ
+j θc
+ 
+βc + βε
+
+β2c vc + β2ε + 2 βc βε
+, (A.148)
+where σ2
+c cancels from numerator and denominator.
+Step 4: Variance decomposition. By the mutual orthogonality of pd(gt), Mt, and Ct, the variance of
+pdt decomposes as
+Var(pdt) = Var
+ 
+pd(gt)
+
++ Var(Mt) + Var(Ct). (A.149)
+Define the variance shares
+bpd ≡ Var
+ 
+pd(gt)
+
+Var(pdt) , bM ≡ Var(Mt)
+Var(pdt) , bC ≡ Var(Ct)
+Var(pdt), (A.150)
+so that bpd + bM + bC = 1.
+Step 5: Univariate coefficient. Substituting (A.143) and (A.146) into (A.141) and dividing by Var(pdt):
+Cov(∆dt,t+j, pdt)
+Var(pdt) = Cov
+ 
+∆dt,t+j, pd(gt)
+
+Var(pdt) + Cov
+ 
+∆dt,t+j, Ct
+
+Var(pdt)
+= Var
+ 
+pd(gt)
+
+Var(pdt) · Cov
+ 
+∆dt,t+j, pd(gt)
+
+Var
+ 
+pd(gt)
+ + Var(Ct)
+Var(pdt) · Cov
+ 
+∆dt,t+j, Ct
+
+Var(Ct)
+= bpd · bg,j + bC · ac,j. (A.151)
+A.66
+--- PAGE 68 ---
+Using the component slopes from (A.144) and (A.148):
+Cov(∆dt,t+j, pdt)
+Var(pdt) = bpd (1 − ρj) + bC ac,j. (A.152)
+A.67
+--- PAGE 69 ---
+G Present-Value Model for Earnings
+We collect the full structural model here for reference. Log earnings, et, are decomposed into a non-
+stationary trend, τt, and a stationary cycle, ct. Expected returns, µ t, follow an AR(1) process around a
+constant steady-state level ¯µ :
+et = τt + ct,
+τt = τt−1 + gt−1,
+gt = gt−1 + εg,t, εg,t ∼ N (0, σ2
+g )
+ct = ρc ct−1 + θc εc,t−1 + εc,t, εc,t ∼ N (0, σ2
+c )
+µ t = ¯µ + ρµ (µ t−1 − ¯µ ) + εµ ,t, εµ ,t ∼ N (0, σ2
+µ )
+(A.153)
+The structural model is identical to the dividend-based baseline, with log earnings et replacing log divi-
+dends dt. The trend growth rate gt now captures trend earnings-per-share growth rather than dividend-
+per-share growth.
+G.1 Present-Value Identity for the PE Ratio
+We derive the present-value identity for the price–earnings ratio by starting from the log price–dividend
+ratio. In the baseline model, the present-value decomposition of the log price–dividend ratio is:
+pdt − pdt = δ +
+∞
+∑
+j=1
+ρj−1 Et
+
+∆dt+j − gt
+
+−
+∞
+∑
+j=1
+ρj−1 Et
+
+rt+j − ¯µ
+
+, (A.154)
+where pdt = gt − log
+ 
+exp( ¯µ ) − exp(gt)
+
+is the steady-state log price–dividend ratio and δ is a Jensen’s
+inequality term.
+Define the log payout ratio as det ≡ dt − et, so that dt = et + det. We assume:
+det+j = de + vt+j, vt+j
+i.i.d.∼ (0, σ2
+v ), for all j ≥ 0, (A.155)
+where de is the steady-state log payout ratio. This assumption implies that payout policy is stationary
+around a constant level, so that earnings and dividends share the same non-stationary trend.
+Since pt − et = ( pt − dt) + (dt − et) = pdt + det, the log price–earnings ratio is pet = pdt + det.
+Substituting into (A.154):
+pet − det − pdt = δ +
+∞
+∑
+j=1
+ρj−1 Et
+
+∆dt+j − gt
+
+−
+∞
+∑
+j=1
+ρj−1 Et
+
+rt+j − ¯µ
+
+. (A.156)
+Next, we re-express the cash-flow sum in terms of earnings growth. Since dt+j = et+j + det+j, we
+have ∆dt+j = ∆et+j + ∆det+j. Under the i.i.d. assumption in (A.155), Et[∆det+j] = −vt for j = 1 and
+Et[∆det+j] = 0 for j ≥ 2. Substituting:
+pet − det − pdt = δ − vt +
+∞
+∑
+j=1
+ρj−1 Et
+
+∆et+j − gt
+
+−
+∞
+∑
+j=1
+ρj−1 Et
+
+rt+j − ¯µ
+
+. (A.157)
+A.68
+--- PAGE 70 ---
+Rearranging the left-hand side using det = de + vt:
+pet − pet = δ +
+∞
+∑
+j=1
+ρj−1 Et
+
+∆et+j − gt
+
+−
+∞
+∑
+j=1
+ρj−1 Et
+
+rt+j − ¯µ
+
+, (A.158)
+where pet ≡ pdt + de = gt − log
+ 
+exp( ¯µ ) − exp(gt)
+
++ de is the steady-state log price–earnings ratio.
+Evaluating the conditional expectations under the model in (A.153) yields:
+pet = pet + δ − 1 − ρc
+1 − ρρc
+ct + 1 − ρ
+1 − ρρc
+θc εc,t − 1
+1 − ρρµ
+(µ t − ¯µ ). (A.159)
+The nonlinearity in gt enters through pet and is handled identically to the dividend-based model via
+the Extended Kalman Filter linearisation described in Appendix D.1. The measurement vector is xt =
+(et, pet)⊤, and the linearised measurement matrix Gt takes the same form as in equation (A.89), with de
+absorbed into the intercept κt.
+G.2 Estimation Details
+We follow the same estimation procedure as the baseline case (Appendix D.2), with the parameter vec-
+tor Θ = ( ρc, θc, σg, σc, ρµ , σµ , ¯µ ). The steady-state log payout ratio de is set to the full-sample mean of
+dt − et and held fixed throughout the estimation, entering only through the intercept κt of the measure-
+ment equation. The initial state vector, Riccati-based initialisation of P0|0, and all other aspects of the
+optimisation remain unchanged.
+A.69
+--- PAGE 71 ---
+H Steady-State Drift in Expected Returns
+We generalise the baseline model by allowing the long-run mean of expected returns to have a random
+walk component. Concretely, expected returns mean-revert around a drifting long-run level ¯µ t:
+dt = τt + ct,
+τt = τt−1 + gt−1,
+gt = gt−1 + εg,t, εg,t ∼ N (0, σ2
+g )
+ct = ρc ct−1 + θc εc,t−1 + εc,t, εc,t ∼ N (0, σ2
+c )
+µ t = ¯µ t + ρµ (µ t−1 − ¯µ t−1) + εµ ,t, εµ ,t ∼ N (0, σ2
+µ )
+¯µ t = ¯µ t−1 + ε ¯µ ,t ε ¯µ ,t ∼ N (0, σ2
+¯µ )
+(A.160)
+All four shocks (εg,t, εc,t, ε ¯µ ,t, εµ ,t) are mutually independent. Expected returns thus combine a persis-
+tent cyclical component—governed by ρµ as in the baseline—with a slowly drifting attractor ¯µ t. The
+baseline model is nested as the special case σ¯µ = 0, in which ¯µ t = ¯µ for all t and µ t reduces to the
+baseline’s AR(1) process around a constant mean.
+H.1 State-Space System
+The state vector tracks µ t directly rather than the cyclical deviation:
+st = ( τt, gt, ct, εc,t, ¯µ t, µ t, 1 )⊤. (A.161)
+The transition equation st+1 = A st + C ϵt+1 is governed by:
+A =
+
+
+1 1 0 0 0 0 0
+0 1 0 0 0 0 0
+0 0 ρc θc 0 0 0
+0 0 0 0 0 0 0
+0 0 0 0 1 0 0
+0 0 0 0 1 − ρµ ρµ 0
+0 0 0 0 0 0 1
+
+
+, C =
+
+
+0 0 0 0
+σg 0 0 0
+0 σc 0 0
+0 σc 0 0
+0 0 σ¯µ 0
+0 0 σ¯µ σµ
+0 0 0 0
+
+
+, (A.162)
+where C is a 7 × 4 shock-loading matrix and the state innovations ϵ⊤
+t+1 = ( εg,t+1, εc,t+1, ε ¯µ ,t+1, εµ ,t+1) ∼
+N (0, I4) are mutually independent. The sixth row of A encodes the expected-return dynamics: µ t+1 =
+(1 − ρµ ) ¯µ t + ρµ µ t + shocks. The µ t row of C loads on both the trend shock ε ¯µ and the cyclical shock εµ ,
+reflecting the fact that a shift in ¯µ t contemporaneously moves µ t by the same amount.
+H.2 Nonlinear Measurement Equation
+The measurement vector remains xt = (dt, pdt)⊤. The valuation ratio is:
+pdt = δ + pdt − 1 − ρc
+1 − ρρc
+ct + 1 − ρ
+1 − ρρc
+θc εc,t − 1
+1 − ρρµ
+(µ t − ¯µ t), (A.163)
+A.70
+--- PAGE 72 ---
+where pdt = gt − log
+ 
+exp( ¯µ t) − exp(gt)
+
+is the steady-state log price–dividend ratio, a nonlinear func-
+tion of both the dividend-growth trend gt and the long-run expected return ¯µ t. We take a first-order
+Taylor expansion of pdt around the filter’s joint prior( ˆgt|t−1, ˆ¯µ t|t−1):
+pdt ≈ cpdt + λg
+t (gt − ˆgt|t−1) + λ ¯µ
+t ( ¯µ t − ˆ¯µ t|t−1), (A.164)
+where the evaluated steady-state valuation ratio and its partial derivatives are:
+cpdt ≡ ˆgt|t−1 − log
+ 
+exp( ˆ¯µ t|t−1) − exp( ˆgt|t−1)
+
+, (A.165)
+λg
+t ≡ ∂pdt
+∂gt
+
+ˆg, ˆ¯µ
+= 1 +
+exp( ˆgt|t−1)
+exp( ˆ¯µ t|t−1) − exp( ˆgt|t−1), (A.166)
+λ ¯µ
+t ≡ ∂pdt
+∂ ¯µ t
+
+ˆg, ˆ¯µ
+= −
+exp( ˆ¯µ t|t−1)
+exp( ˆ¯µ t|t−1) − exp( ˆgt|t−1). (A.167)
+The derivative λg
+t captures the sensitivity of steady-state valuations to trend growth, as in the baseline.
+The new derivative λ ¯µ
+t captures the sensitivity to shifts in the long-run discount rate: a higher ¯µ t raises
+the rate at which future cash flows are discounted, lowering valuations. Note that λ ¯µ
+t < 0 always, with
+λ ¯µ
+t → −1 when gt is far below ¯µ t and |λ ¯µ
+t | → ∞ as gt → ¯µ t.
+Substituting the linearised pdt into (A.163) and collecting terms on the state vector:
+pdt ≈ λg
+t gt − 1 − ρc
+1 − ρρc
+ct + 1 − ρ
+1 − ρρc
+θc εc,t +
+
+λ ¯µ
+t + 1
+1 − ρρµ
+
+¯µ t − 1
+1 − ρρµ
+µ t + κt, (A.168)
+where the intercept is:
+κt = δ +cpdt − λg
+t ˆgt|t−1 − λ ¯µ
+t ˆ¯µ t|t−1. (A.169)
+The loading on ¯µ t combines two effects: the Taylor-expansion sensitivity λ ¯µ
+t from the steady-state valu-
+ation, and +1/(1 − ρρµ ) from the present value of the deviation −(µ t − ¯µ t)/(1 − ρρµ ).
+The linearised measurement equation xt = Gt st is therefore:
+Gt =
+
+
+1 0 1 0 0 0 0
+0 λg
+t − 1 − ρc
+1 − ρρc
+1 − ρ
+1 − ρρc
+θc λ ¯µ
+t + 1
+1 − ρµ ρ − 1
+1 − ρµ ρ κt
+
+ . (A.170)
+As in the baseline,Gt is re-evaluated at each step of the filter at the current prior estimates( ˆgt|t−1, ˆ¯µ t|t−1).
+The key difference is that the linearisation now operates over a two-dimensional surface rather than a
+single curve, allowing the filter to jointly update its beliefs about trend growth and the long-run discount
+rate in response to valuation surprises.
+A.71
+--- PAGE 73 ---
+H.3 Estimation Details
+We follow the same estimation procedure as the baseline case (Appendix D.2), with the parameter vector
+Θ = ( ρc, θc, σg, σc, ρµ , σ¯µ , σµ ). The initial state vector is ˆs0|0 = ( τ0, g0, 0, 0, ¯µ 0, µ 0, 1 )⊤, where ¯µ 0 and
+µ 0 are both set to the pre-sample average quarterly return from Golez and Koudijs (2018). The Riccati-
+based initialisation of P0|0 evaluates Gref at the joint reference point (g0, µ 0). All other aspects of the
+optimisation, including the basinhopping algorithm remain unchanged.
+A.72
